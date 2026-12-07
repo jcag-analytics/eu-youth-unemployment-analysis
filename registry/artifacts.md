@@ -82,3 +82,20 @@ Dependencies  : pandas==2.2.3, jupyter==1.0.0
 Execution time : 15s
 Executed at   : 2026-12-07 12:03 Europe/Paris
 Status        : RUNS
+
+[ARTIFACT-004]
+Type          : script + dataset
+Path          : (non créés : STOP en G4)
+Purpose       : Dépenses de protection sociale (spr_exp_sum)
+Depends on    : [ARTIFACT-000]
+Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/spr_exp_sum/?format=SDMX-CSV&startPeriod=2000&endPeriod=2025
+Outputs       : -
+Run command   : -
+Expected      : dataset disponible, UE-27, période cohérente avec le dataset principal
+Actual        : HTTP 404 ERR_NOT_FOUND_2 : SPR_EXP_SUM is not available for dissemination ;
+                code absent du catalogue Eurostat. Décision de remplacement en attente.
+Random seed   : -
+Dependencies  : pandas==2.2.3, requests==2.31.0
+Execution time : -
+Executed at   : 2026-12-07 12:07 Europe/Paris
+Status        : ERROR
