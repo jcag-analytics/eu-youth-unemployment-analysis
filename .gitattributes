@@ -1,0 +1,3 @@
+# LF partout : les SHA256 doivent être identiques entre la copie de travail et un clone.
+* text=auto eol=lf
+*.png binary
