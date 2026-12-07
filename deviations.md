@@ -146,3 +146,10 @@ Limite à reprendre en G7 : à prix courants, la série mêle croissance réelle
   supplémentaire, sans effet sur le contenu livré.
 - Autorisé par : le commanditaire, lors de l'échange de validation du 2026-12-07.
 
+## DEV-020 — Suppression d'un dossier temporaire hors projet par rm -rf, lors du test de clonage (G10) — autorisé
+- Écart : le plan initial interdit l'usage de rm -rf hors du dossier du projet. La commande a été exécutée à l'étape 4 de G10d pour
+  supprimer le dossier temporaire créé dans %TEMP% pour le test de clonage (clone_test_20261207_165015),
+  immédiatement après vérification du contenu.
+- Impact : aucun sur le code, les données, les résultats ni les empreintes. Suppression ciblée d'un dossier
+  créé hors du projet pour ce test, ne touchant à aucun fichier versionné.
+- Autorisé par : le commanditaire, lors de la préparation de G10d, 2026-12-07.

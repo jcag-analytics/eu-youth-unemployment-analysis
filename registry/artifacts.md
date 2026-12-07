@@ -212,7 +212,7 @@ Expected      : aucun placeholder ni crochet ; aucun chemin personnel ; nombres 
                 les sorties ; arborescence conforme au repo
 Actual        : 0 crochet ; 0 chemin personnel ; 0 email ; décimaux des résultats : 28/28 (README) et
                 51/51 (synthèse) ; arborescence conforme ; activation PowerShell testée.
-                Non testé : commandes macOS/Linux ; clone depuis GitHub (repo non publié) ;
+                Non testé : commandes macOS/Linux ; clone depuis GitHub (dépôt pas encore publié à la date ; testé depuis : ARTIFACT-012) ;
                 séquence complète d'installation (prévue en G9, faite depuis : ARTIFACT-010).
 Random seed   : -
 Dependencies  : -
@@ -275,5 +275,27 @@ Execution time : 5s
 Executed at   : 2026-12-07 16:28 Europe/Paris
 Note          : le passage à la visibilité publique sera documenté par une fiche séparée s'il est autorisé
                 par le commanditaire.
+Status        : RUNS
+
+[ARTIFACT-012]
+Type          : test (clonage en ligne)
+Path          : hors dépôt, dossier temporaire clone_test_20261207_165015 dans le dossier Temp de Windows,
+                supprimé après le test (voir DEV-020)
+Purpose       : Test de clonage depuis le dépôt GitHub en ligne
+Depends on    : [ARTIFACT-011]
+Inputs        : https://jcag-analytics@github.com/jcag-analytics/eu-youth-unemployment-analysis.git
+                commit testé 02b36d8 (02b36d8dd4056a9c6c51ae1b44a2ba4737177f67)
+Outputs       : aucun fichier versionné
+Run command   : git clone https://jcag-analytics@github.com/jcag-analytics/eu-youth-unemployment-analysis.git
+Expected      : 22 commits ; HEAD au commit testé ; mêmes fichiers suivis ; 7 PNG et 4 notebooks complets
+Actual        : clone réussi, 22 commits présents, HEAD identique, liste des fichiers suivis identique à la
+                copie locale (29 fichiers, contenu identique octet pour octet), 7 PNG du dossier outputs
+                présents, 4 notebooks présents avec leurs cellules.
+Random seed   : -
+Dependencies  : git 2.55.0.windows.3
+Execution time : non mesuré
+Executed at   : 2026-12-07 16:50 Europe/Paris
+Note          : l'exécution n'a pas été refaite depuis le clone en ligne ; la reproductibilité du code reste
+                attestée par ARTIFACT-010 (salle blanche à partir de la source).
 Status        : RUNS
 
