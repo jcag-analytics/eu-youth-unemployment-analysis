@@ -156,7 +156,8 @@ Purpose       : Analyse exploratoire et six figures à 150 dpi
 Depends on    : [ARTIFACT-003], [ARTIFACT-006]
 Inputs        : data/clean/youth_unemp_clean.csv (SHA256: 1a132e2ae461344d95604ead501154aa615bd252740fbba458028eb2b9a19ac0)
                 data/clean/merged_dataset.csv (SHA256: ee2e7c2960285eb13b852a736e92955c86cbc7cb5365bc409a7942d8b8dcdb48)
-Outputs       : notebooks/03_exploratory_analysis.ipynb (SHA256: e85d231cdd77154bcbaf8d66338e9951503f635214026a9b406cb42436358c54)
+Outputs       : notebooks/03_exploratory_analysis.ipynb (SHA256: aaf1f40cddbd0ff62929aa736cfb3f35dc1e90a7a5fbcdc4dcbdba16e89b82e1)
+                (empreinte du 2026-12-07 13:55 : texte d'une cellule markdown modifié, sans ré-exécution ; code et sorties inchangés)
                 outputs/fig1_youth_unemp_trends.png (119721 octets, SHA256: bffc786e9cf05782469378b0491585cf2ced8d6e338752d69a3b0603679c899f)
                 outputs/fig2_heatmap.png (226704 octets, SHA256: b185c490a225a9c30aa24a0d5cea670d84cc0eb3375ead8aad01a980cef9088a)
                 outputs/fig3_bar_last_year.png (68226 octets, SHA256: b56a33a06e789019b38570190eade1bc488563eaee212bf35356f7eeb4ed8df6)
@@ -216,7 +217,7 @@ Actual        : 0 crochet ; 0 chemin personnel ; 0 email ; décimaux des résult
 Random seed   : -
 Dependencies  : -
 Execution time : -
-Executed at   : 2026-12-07 13:47 Europe/Paris (paragraphe « Environnement testé » ajouté au README)
+Executed at   : 2026-12-07 13:55 Europe/Paris (empreintes du registre revérifiées fichier par fichier)
 Status        : RUNS
 
 [ARTIFACT-010]
