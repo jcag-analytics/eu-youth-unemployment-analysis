@@ -9,7 +9,8 @@ Purpose       : Environnement Python et règles de versionnement du projet (G0)
 Depends on    : -
 Inputs        : -
 Outputs       : requirements.txt (SHA256: 17422bd98a21b4d6c00b529c9c6efdb4e3f9fbefe3473851adb7da7d60f81dee)
-                .gitignore (SHA256: 320e591d180d8b7f9d6e4a9de4d6c685cfbb83243949731163b134ef1db342b8)
+                .gitignore (SHA256: 916a189558ac8439365d5c32ff554c1c47fe47a7cf4fa6dbb0d771fa8b04d1c7)
+                (empreinte mise à jour en G9 : ligne audit/ ajoutée, DEV-017)
                 .gitattributes (SHA256: f7a7934fede87b3016fd7110752460341a3411741342d5ad381bd8640df9d02d)
 Run command   : py -3.12 -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt
 Expected      : installation sans erreur ; imports utilisés par les gates OK ; notebook jetable exécutable
@@ -191,7 +192,7 @@ Actual        : N = 432, 27 groupes. Modèle 1 : R² = 0.1375 ; social 0.169626 
 Random seed   : 42
 Dependencies  : pandas==2.2.3, numpy==1.26.0, scipy==1.16.3, statsmodels==0.14.6, matplotlib==3.8.0, jupyter==1.0.0
 Execution time : 14s
-Executed at   : 2026-12-07 (ré-exécuté après reformulation sur le test F du modèle 2 ; résultats inchangés)
+Executed at   : 2026-12-07 12:47 Europe/Paris (ré-exécuté après reformulation sur le test F du modèle 2 ; résultats inchangés)
 Status        : RUNS
 
 [ARTIFACT-009]
