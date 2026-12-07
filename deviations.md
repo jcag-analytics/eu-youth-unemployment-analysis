@@ -26,3 +26,21 @@ Les gates G2, G3, G6, G7, G9 et la checklist finale en exigent 4 ; R0.7 interdit
 ## DEV-005 — `%matplotlib inline` requis (à appliquer en G6 et G7) — autorisé (validation G0)
 Avec matplotlib 3.8.0, matplotlib-inline 0.2.2 et ipython 9.19.1, `plt.show()` ne produisait que
 du texte. Avec la ligne magique, la sortie contient bien image/png (testé en G0).
+
+## DEV-006 — Clé de l'URL API corrigée (G1) — autorisé
+Document : `A.PC.TOTAL.Y15-24.T.` (HTTP 400, INVALID_QUERY_NB_FILTERS).
+Retenu : `A.Y15-24.PC_ACT.T.` (ordre freq.age.unit.sex.geo ; PC_ACT = % de la population active).
+
+## DEV-007 — Période d'analyse 2009-2025 au lieu de 2000-2025 (G1, 2026-12-07 11:54 Europe/Paris) — autorisé (« Option A »)
+`une_rt_a` ne couvre les 27 pays qu'à partir de 2009 (avant : FR dès 2003, SE dès 2005 seulement).
+Options écartées : raccord avec `une_rt_a_h` (rupture : écart absolu jusqu'à 6,0 points sur la
+période commune) ; `une_rt_a_h` seule (s'arrête en 2020).
+Conséquences : aucun point de comparaison avant la crise de 2008. Le fichier brut garde tout ce que
+renvoie l'API ; les 10 valeurs UE-27 antérieures à 2009 seront exclues en G3. README, titres et
+résumé analytique indiqueront 2009-2025.
+
+## DEV-008 — Script de collecte différent du modèle du document (G1)
+- `requests` au lieu de `pandas.read_csv(URL)` (R0.9 : la dépendance est réellement utilisée).
+- Octets bruts de la réponse enregistrés tels quels, au lieu d'une réécriture par `to_csv`.
+- Chemins ancrés sur la racine du repo ; SHA256 complet au lieu des 16 premiers caractères.
+- Alerte si le SHA256 diffère de la référence (R0.6). Le fichier local est alors remplacé.

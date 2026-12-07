@@ -24,17 +24,22 @@ Status        : RUNS
 
 [ARTIFACT-001]
 Type          : script + dataset
-Path          : (non créés : STOP en G1)
-Purpose       : Récupération API Eurostat une_rt_a (youth unemployment 15-24, UE-27, 2000-2025)
+Path          : scripts/01_fetch_eurostat_youth_unemp.py + data/raw/eurostat_youth_unemp.csv
+Purpose       : Récupération API Eurostat une_rt_a (youth unemployment 15-24, % population active)
 Depends on    : [ARTIFACT-000]
-Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_a/A.PC.TOTAL.Y15-24.T.?format=SDMX-CSV&startPeriod=2000&endPeriod=2025
-Outputs       : -
-Run command   : -
+Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_a/A.Y15-24.PC_ACT.T.?format=SDMX-CSV&startPeriod=2000&endPeriod=2025
+                (Eurostat LAST UPDATE : 06/11/26 23:00:00)
+Outputs       : data/raw/eurostat_youth_unemp.csv (44700 octets, non versionné)
+                (SHA256: 876c87b498d2a37008abd32c62d70df8293170617822920f5166ae7c18098643)
+                script (SHA256: a7ab9822d3dae83eb541c762eae57b30b90f2d6e93ed2998a796ffbf39ec67f1)
+Run command   : .venv/Scripts/python scripts/01_fetch_eurostat_youth_unemp.py
 Expected      : Shape minimum (500, 5), colonnes incluant geo, TIME_PERIOD, OBS_VALUE
-Actual        : HTTP 400 INVALID_QUERY_NB_FILTERS. Diagnostic en mémoire avec la clé A.Y15-24.PC_ACT.T. :
-                HTTP 200, shape (618, 11) ; UE-27 : 469 valeurs, 27 pays seulement à partir de 2009
+Actual        : Shape (618, 11) ; colonnes présentes ; UE-27 : 469 valeurs, dont 459 sur 2009-2025
+                (27 pays x 17 années) ; 0 doublon (geo, année) ; OBS_VALUE de 5.6 à 59.2 ;
+                hash identique au 2e téléchargement ; alerte testée avec une référence fausse.
+                Run précédent : ERROR (URL du document, voir DEV-006).
 Random seed   : -
 Dependencies  : pandas==2.2.3, requests==2.31.0
-Execution time : -
-Executed at   : 2026-12-07 11:48 Europe/Paris
-Status        : ERROR
+Execution time : 7s
+Executed at   : 2026-12-07 11:54 Europe/Paris
+Status        : RUNS
