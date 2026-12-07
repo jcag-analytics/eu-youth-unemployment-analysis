@@ -154,12 +154,12 @@ Purpose       : Analyse exploratoire et six figures à 150 dpi
 Depends on    : [ARTIFACT-003], [ARTIFACT-006]
 Inputs        : data/clean/youth_unemp_clean.csv (SHA256: 1a132e2ae461344d95604ead501154aa615bd252740fbba458028eb2b9a19ac0)
                 data/clean/merged_dataset.csv (SHA256: ee2e7c2960285eb13b852a736e92955c86cbc7cb5365bc409a7942d8b8dcdb48)
-Outputs       : notebooks/03_exploratory_analysis.ipynb (SHA256: 09b22853e35903ffc2ff4e4d559142d3cd56f887fbeaa73c3679df3da559c6c0)
-                outputs/fig1_youth_unemp_trends.png (122015 octets, SHA256: 92519224a4e236f97e4a158ca543e6b778f578d42c28b1280175dbca7a669306)
-                outputs/fig2_heatmap.png (229063 octets, SHA256: 55ec26bfb528d913864f37e8827471ecb6dffbc8a3ec43e348c1c597a59bbd16)
-                outputs/fig3_bar_last_year.png (70512 octets, SHA256: 871d03d19ca29733bb2bbfc00fac206fb3de9ce9015f89c83e5a7ea9239c3c55)
+Outputs       : notebooks/03_exploratory_analysis.ipynb (SHA256: c2135f38f9f61d1a58fb611f7a7e3e67b6fb1c66151455a507784533bcd30043)
+                outputs/fig1_youth_unemp_trends.png (119721 octets, SHA256: bffc786e9cf05782469378b0491585cf2ced8d6e338752d69a3b0603679c899f)
+                outputs/fig2_heatmap.png (226704 octets, SHA256: b185c490a225a9c30aa24a0d5cea670d84cc0eb3375ead8aad01a980cef9088a)
+                outputs/fig3_bar_last_year.png (68226 octets, SHA256: b56a33a06e789019b38570190eade1bc488563eaee212bf35356f7eeb4ed8df6)
                 outputs/fig4_scatter_social_unemp.png (117498 octets, SHA256: 58046b8180c4544efac3cedce2223980f4993b046c760c0d19351de4a4e856c6)
-                outputs/fig5_boxplot_by_country.png (72231 octets, SHA256: 878a1490650988b36ffc1f36d163d677192751ce30c7c2cd963f629c5f2296b2)
+                outputs/fig5_boxplot_by_country.png (70075 octets, SHA256: 9bd311806945974b375c1b421789386f1a9738c3afe046fbc77f7bccbe1357cd)
                 outputs/fig7_corr_matrix.png (85348 octets, SHA256: fb79b8c22ed7de32414439e46070426f9e1f38c5ad5cf84bd6625e5b8c63d66f)
 Run command   : .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/03_exploratory_analysis.ipynb
 Expected      : 5 à 6 PNG non vides à 150 dpi, avec titre, axes, légende ou échelle et source
@@ -168,6 +168,6 @@ Actual        : 6 PNG ; 6 images dans le notebook ; 0 erreur ; contrôle visuel 
 Random seed   : 42 (bootstrap de l'intervalle de la figure 4)
 Dependencies  : pandas==2.2.3, numpy==1.26.0, matplotlib==3.8.0, seaborn==0.13.2, jupyter==1.0.0
 Execution time : 20s
-Executed at   : 2026-12-07 12:28 Europe/Paris
+Executed at   : 2026-12-07 12:38 Europe/Paris (retouche demandée à la validation : légendes des figures 1, 2, 3, 5 et note M49)
 Status        : RUNS
 

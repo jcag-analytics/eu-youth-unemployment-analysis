@@ -66,10 +66,12 @@ Limite à reprendre en G7 : à prix courants, la série mêle croissance réelle
   portant le total à 7.
 - Légende des sources : `spr_exp_type` au lieu de `spr_exp_sum` (DEV-009).
 
-## DEV-012 — Précisions de réalisation (G6) — à valider au checkpoint G6
+## DEV-012 — Précisions de réalisation (G6) — autorisé (validation G6)
 - Figure enregistrée avant `plt.show()` : l'ordre inverse produit un fichier vide.
 - Groupes de la figure 4 : sous-régions M49 de l'ONU (page lue le 2026-12-07) ; Chypre, classée en
   Asie occidentale par M49, rattachée au groupe Sud par choix du projet.
 - Palette catégorielle testée pour le daltonisme au lieu de `tab10` (cité en exemple par le document) ;
   YlOrRd conservée pour la figure 2.
-
+- Réserve à la validation : la norme M49 est citée avec la page de l'ONU ouverte en session ;
+  Chypre au Sud est une décision du projet.
+- Légende des figures 1, 2, 3 et 5 limitée à `une_rt_a` (demande à la validation G6).
