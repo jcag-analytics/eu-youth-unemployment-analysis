@@ -16,6 +16,8 @@ Fins de ligne LF imposées pour que les SHA256 soient stables entre copie de tra
 (git avait core.autocrlf=true).
 À appliquer en G3-G7 : écrire les CSV avec `lineterminator="\n"` et les fichiers texte avec
 `newline="\n"`, sinon Windows produit du CRLF et le hash local diffère de celui du clone.
+Constaté en G2 : nbconvert écrit aussi les notebooks en CRLF sous Windows ; ils sont
+normalisés en LF après chaque exécution, avant calcul du hash.
 
 ## DEV-003 — data/clean/*.csv versionné (G0) — exigé par R0.11 et la mission
 Condition : chaque fichier < 10 Mo (à vérifier avant chaque git add). data/raw/*.csv reste ignoré.
