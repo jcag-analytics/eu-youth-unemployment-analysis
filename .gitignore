@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/raw/*.csv
+data/clean/*.csv
+!data/raw/.gitkeep
+!data/clean/.gitkeep
+.DS_Store
+.env
