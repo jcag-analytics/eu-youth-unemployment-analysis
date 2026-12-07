@@ -153,3 +153,14 @@ Limite à reprendre en G7 : à prix courants, la série mêle croissance réelle
 - Impact : aucun sur le code, les données, les résultats ni les empreintes. Suppression ciblée d'un dossier
   créé hors du projet pour ce test, ne touchant à aucun fichier versionné.
 - Autorisé par : le commanditaire, lors de la préparation de G10d, 2026-12-07.
+
+## DEV-021 — Contrôle R0.12 incomplet avant les push de G10c et G10d, repassé après coup (G10) — constaté par l'agent, consigné après coup, validé par le commanditaire le 2026-12-07
+- Écart : R0.12 demande de lancer la commande `git log -p | grep -i -E "token|key|password|secret"` avant
+  chaque push. Avant les push de G10c et G10d, l'agent n'a contrôlé que les lignes ajoutées, sans le motif
+  `key`. L'écart a été signalé par l'agent lui-même.
+- Push de G10b : le contrôle avait été fait à l'étape précédente, G10a (2026-12-07 14:00, environ 2 h 30 avant
+  le push réussi, sans nouveau commit entre-temps), par un script cherchant les mêmes mots sur tout
+  l'historique, et non par la commande littérale.
+- Rattrapage : le 2026-12-07, avant la bascule en public, la commande complète a été lancée sur les
+  23 commits : 26 lignes, dont 11 faux positifs connus et 15 images encodées, aucun jeton de format connu.
+- Impact : aucun sur le code, les données, les résultats ni les empreintes ; aucun secret trouvé.
