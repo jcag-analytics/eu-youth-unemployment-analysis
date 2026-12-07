@@ -254,3 +254,26 @@ Note          : modifications postérieures au commit testé (ce8f219) = documen
                 qui ajoute cette ligne.
 Status        : RUNS
 
+[ARTIFACT-011]
+Type          : publication
+Path          : https://github.com/jcag-analytics/eu-youth-unemployment-analysis
+Purpose       : Publication en ligne — dépôt GitHub privé
+Depends on    : [ARTIFACT-000] à [ARTIFACT-010]
+Inputs        : commit publié 41b5637 (41b56375be0f7a179aadfe23d26edd3a106960af)
+Outputs       : branche main du dépôt distant ; visibilité à la date : privée
+Run command   : git push -u origin main
+Expected      : origin/main au commit publié ; 21 commits ; rendu relu et validé ; dépôt non visible sans connexion
+Actual        : git ls-remote origin refs/heads/main renvoie 41b56375be0f7a179aadfe23d26edd3a106960af ;
+                les 21 commits sont présents sur origin/main ; relecture visuelle du rendu par le commanditaire
+                validée (README avec ses sections et tableaux, 4 notebooks avec leurs figures rendues,
+                deviations.md, docs/analytical_summary.md, registry/artifacts.md, figures PNG du dossier
+                outputs, historique des commits attribué à jcag-analytics avec mention
+                Co-Authored-By: Claude, test en navigation privée confirme le 404).
+Random seed   : -
+Dependencies  : git 2.55.0.windows.3
+Execution time : 5s
+Executed at   : 2026-12-07 16:28 Europe/Paris
+Note          : le passage à la visibilité publique sera documenté par une fiche séparée s'il est autorisé
+                par le commanditaire.
+Status        : RUNS
+

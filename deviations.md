@@ -138,3 +138,11 @@ Limite à reprendre en G7 : à prix courants, la série mêle croissance réelle
 - Constat : `nbconvert` affiche sous Windows deux avertissements en console (zmq Proactor ; noyau en TCP
   non chiffré). Les gates précédentes ne les signalaient pas : la console n'était filtrée que sur les erreurs.
 
+## DEV-019 — Dépôt GitHub publié d'abord en privé, pour relecture avant visibilité publique (G10) — autorisé
+- Écart : le plan initial prévoyait une publication publique directe du dépôt GitHub. Le dépôt a été publié
+  en privé d'abord, pour permettre au commanditaire de vérifier visuellement le rendu (README, notebooks,
+  figures, historique) avant toute mise à disposition publique.
+- Impact : aucun sur le code, les données, les résultats ni les empreintes. Étape de validation
+  supplémentaire, sans effet sur le contenu livré.
+- Autorisé par : le commanditaire, lors de l'échange de validation du 2026-12-07.
+
