@@ -1,4 +1,19 @@
-# Écarts par rapport au document de commande
+# Écarts par rapport au plan initial
+
+Le projet est conduit en 11 étapes verrouillées (G0 à G10), chacune validée avant la suivante.
+« Autorisé » signifie validé par l'auteur avant exécution ; seule exception : DEV-012, validé au point
+de contrôle de G6, après réalisation. Dans ce fichier, « le document » désigne le document de commande,
+qui fixe le plan initial ; dans les règles ci-dessous, « l'agent » désigne l'exécutant des étapes et
+« le commanditaire » l'auteur.
+
+Règles citées, reprises du texte du document (les coupes sont marquées « (…) ») :
+
+- **R0.2** : « Reproductibilité stricte. Chaque artefact (notebook, script, dataset nettoyé, figure) doit pouvoir être régénéré par un tiers qui clone le repo. (…) Paths relatifs partout (…) »
+- **R0.6** : « Pas d'importation de données non sourcées. Chaque dataset chargé porte dans le code un commentaire : URL de l'API Eurostat, date de récupération, hash SHA256 du fichier brut (…). Si la donnée change entre deux runs (Eurostat met à jour), le hash change, l'agent le voit et avertit. »
+- **R0.7** : « Stop sur échec de gate. (…) l'agent s'arrête, présente le problème, et attend la décision du commanditaire. Il ne passe pas à la gate suivante et ne « triche » pas en réduisant le périmètre pour contourner. »
+- **R0.9** : « Interdiction des dépendances inutiles. Chaque import dans requirements.txt doit être utilisé effectivement dans le code. (…) »
+- **R0.11** : « Interdiction de committer des données volumineuses. data/raw/ et data/clean/ sont dans .gitignore SAUF si les fichiers font < 10 Mo et sont utiles au tiers (…) »
+- **R0.12** : « Interdiction d'exposer un secret. Aucun token API, aucun chemin personnel absolu, aucune clé GitHub dans le code ni dans l'historique git. (…) »
 
 ## DEV-001 — Versions (G0, 2026-12-07 07:27 Europe/Paris) — autorisé (« Option B »)
 | Paquet | Document | Retenu |
@@ -19,10 +34,10 @@ Fins de ligne LF imposées pour que les SHA256 soient stables entre copie de tra
 Constaté en G2 : nbconvert écrit aussi les notebooks en CRLF sous Windows ; ils sont
 normalisés en LF après chaque exécution, avant calcul du hash.
 
-## DEV-003 — data/clean/*.csv versionné (G0) — exigé par R0.11 et la mission
+## DEV-003 — data/clean/*.csv versionné (G0) — exigé par R0.11 et le plan initial
 Condition : chaque fichier < 10 Mo (à vérifier avant chaque git add). data/raw/*.csv reste ignoré.
 
-## DEV-004 — Quatre notebooks (la mission en annonce 3)
+## DEV-004 — Quatre notebooks (le plan initial en annonce 3)
 Les gates G2, G3, G6, G7, G9 et la checklist finale en exigent 4 ; R0.7 interdit de réduire le périmètre.
 
 ## DEV-005 — `%matplotlib inline` requis (à appliquer en G6 et G7) — autorisé (validation G0)
@@ -112,7 +127,7 @@ Limite à reprendre en G7 : à prix courants, la série mêle croissance réelle
 ## DEV-018 — Procédure du test à blanc (G9) — plan accepté à la validation de G8
 - Dossier neuf dans le dossier Temp de Windows (le document indiquait `/tmp/p2_cleanroom`).
 - Aucune suppression : le `rm -rf` du document contredit la règle sur les suppressions hors du projet.
-  Le dossier est à supprimer par l'auteur.
+  Le dossier a été supprimé par l'auteur après la validation de G9 (absence vérifiée le 2026-12-07).
 - `.venv_clean` placé à côté du clone ; exécutables appelés directement, sans activation (PATH inchangé).
 - Cache `pip` vide et dossiers de configuration IPython, Jupyter et matplotlib neufs, pour ce test.
 - Constat : l'environnement de développement a `pip` 26.3, mis à jour dans `.venv` pendant G0 ; un

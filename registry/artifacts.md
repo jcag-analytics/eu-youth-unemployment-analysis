@@ -1,6 +1,7 @@
 # Registre central des artefacts — Projet 2 Pipeline données européennes
 # Fiches ajoutées par gate, numérotées ARTIFACT-NNN de manière continue.
 # Statuts : RUNS, ERROR, OUTPUT-ABERRANT, UNVERIFIED.
+# Les étapes (G0 à G10), les règles R0.x et les écarts DEV-NNN sont définis dans ../deviations.md.
 
 [ARTIFACT-000]
 Type          : config
@@ -202,7 +203,7 @@ Purpose       : Documentation autoportante du repo pour un lecteur externe, lice
 Depends on    : [ARTIFACT-006], [ARTIFACT-007], [ARTIFACT-008]
 Inputs        : notebooks/04_regression.ipynb (SHA256: 7605057f95c4e6aa3d7d97f35deec64e1abb764eb5f78cdf2d97009a1ffaea09)
 Outputs       : 
-                README.md (SHA256: e1a68fe44cfc7e111fab16dc7e2804791f06f8318945ee99fbfaab6ecb5b78d3)
+                README.md (SHA256: 9e7e0887a6d37cdb3e0b3c3145cefd83f9809caa25f388dee12e9ccf8af6e0ec)
                 docs/analytical_summary.md (SHA256: 79faaff424a326b3fce4cc18c822f8b40e2de0df7158452066f1b1f81a9ad55c)
                 LICENSE (SHA256: fabe02619372bbbcef227f09c681133be7f5eacbeff627aa04a346376b46f640)
 Run command   : - (fichiers rédigés ; contrôles automatiques exécutés en G8)
@@ -211,22 +212,24 @@ Expected      : aucun placeholder ni crochet ; aucun chemin personnel ; nombres 
 Actual        : 0 crochet ; 0 chemin personnel ; 0 email ; décimaux des résultats : 28/28 (README) et
                 51/51 (synthèse) ; arborescence conforme ; activation PowerShell testée.
                 Non testé : commandes macOS/Linux ; clone depuis GitHub (repo non publié) ;
-                séquence complète d'installation (prévue en G9).
+                séquence complète d'installation (prévue en G9, faite depuis : ARTIFACT-010).
 Random seed   : -
 Dependencies  : -
 Execution time : -
-Executed at   : 2026-12-07 13:11 Europe/Paris (conditions de validation de G8 ; tableaux et commandes vérifiés)
+Executed at   : 2026-12-07 13:47 Europe/Paris (paragraphe « Environnement testé » ajouté au README)
 Status        : RUNS
 
 [ARTIFACT-010]
 Type          : test (clean room)
-Path          : hors dépôt, dossier neuf %LOCALAPPDATA%\Temp\p2cr_20261207_1316
-Purpose       : Vérifier qu'un clone neuf, avec un environnement neuf, reproduit les résultats (Loi 0, point 10)
+Path          : hors dépôt, dossier neuf p2cr_20261207_1316 dans le dossier Temp de Windows ;
+                supprimé par l'auteur après validation de G9 (absence vérifiée le 2026-12-07 13:46)
+Purpose       : Vérifier qu'un clone neuf, avec un environnement neuf, reproduit les résultats
+                (test obligatoire du plan initial : environnement virtuel neuf, notebooks exécutés de bout en bout)
 Depends on    : [ARTIFACT-000] à [ARTIFACT-009]
 Inputs        : clone local du commit ce8f219 (29 fichiers suivis, aucun CSV brut)
                 requirements.txt (SHA256: 17422bd98a21b4d6c00b529c9c6efdb4e3f9fbefe3473851adb7da7d60f81dee)
                 bruts retéléchargés, identiques à la référence du 2026-12-07
-Outputs       : aucun fichier versionné ; journaux et comparaisons conservés dans le dossier de test
+Outputs       : aucun fichier versionné ; journaux et comparaisons non conservés (dossier supprimé le 2026-12-07)
 Run command   : py -3.12 -m venv .venv_clean ; python -m pip install -r requirements.txt (cache vide) ;
                 3 scripts de collecte ; 4 x jupyter nbconvert --to notebook --execute --inplace
 Expected      : installation sans WARNING ni ERROR ; scripts et notebooks sans échec ; différences expliquées

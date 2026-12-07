@@ -143,6 +143,10 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/03_exploratory_ana
 jupyter nbconvert --to notebook --execute --inplace notebooks/04_regression.ipynb
 ```
 
+### Environnement testé
+
+Test du 2026-12-07 sous Windows 11 avec Python 3.12.10, sur un clone local et un environnement neuf dont les exécutables ont été appelés sans activation. Les versions de `requirements.txt` sont épinglées ; les dépendances indirectes ne le sont pas, à l'exception de `scipy`. Sous Windows, `nbconvert` affiche deux avertissements qui n'ont pas empêché l'exécution des quatre notebooks : un `RuntimeWarning` de `zmq` à propos de la boucle d'événements Proactor, et un message signalant que le noyau communique en TCP sans chiffrement.
+
 ### Si Eurostat a révisé les données
 
 Eurostat met ses séries à jour. Chaque script compare le fichier téléchargé à l'empreinte SHA256 de référence et affiche un avertissement en cas de différence. Les résultats peuvent alors différer de ceux publiés ici, et l'exécution des notebooks réécrit les fichiers de `data/clean/` et de `outputs/`. Les textes d'interprétation correspondent à l'instantané du 2026-12-07.
