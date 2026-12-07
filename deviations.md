@@ -84,3 +84,10 @@ Limite à reprendre en G7 : à prix courants, la série mêle croissance réelle
   résidus, identification des observations à faible valeur ajustée.
 - Irlande et Luxembourg cités avec une page Eurostat ouverte et lue le 2026-12-07.
 
+## DEV-014 — README différent du modèle du document (G8) — demandé au lancement de G8
+- Arborescence tirée de l'état réel du repo ; période 2009-2024 pour le jeu fusionné ; `spr_exp_type` ;
+  taille des données mesurée ; commandes Windows PowerShell, puis macOS/Linux (non testées).
+- Aucun email affiché ; liens LinkedIn et GitHub ; fichier `LICENSE` (MIT) ajouté.
+- Ajout : mentions de réutilisation Eurostat (source, modifications, non-responsabilité), d'après la
+  notice <https://ec.europa.eu/eurostat/help/copyright-notice> lue le 2026-12-07.
+

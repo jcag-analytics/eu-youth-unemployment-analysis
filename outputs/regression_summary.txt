@@ -5,7 +5,7 @@ Dep. Variable:       youth_unemp_rate   R-squared:                       0.137
 Model:                            OLS   Adj. R-squared:                  0.133
 Method:                 Least Squares   F-statistic:                     2.265
 Date:                Mon, 07 Dec 2026   Prob (F-statistic):              0.124
-Time:                        12:37:48   Log-Likelihood:                -1572.1
+Time:                        12:47:59   Log-Likelihood:                -1572.1
 No. Observations:                 432   AIC:                             3150.
 Df Residuals:                     429   BIC:                             3162.
 Df Model:                           2                                         
@@ -35,7 +35,7 @@ Dep. Variable:       youth_unemp_rate   R-squared:                       0.238
 Model:                            OLS   Adj. R-squared:                  0.207
 Method:                 Least Squares   F-statistic:                     17.02
 Date:                Mon, 07 Dec 2026   Prob (F-statistic):           5.69e-10
-Time:                        12:37:48   Log-Likelihood:                -1545.3
+Time:                        12:47:59   Log-Likelihood:                -1545.3
 No. Observations:                 432   AIC:                             3127.
 Df Residuals:                     414   BIC:                             3200.
 Df Model:                          17                                         

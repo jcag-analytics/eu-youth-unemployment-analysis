@@ -177,8 +177,8 @@ Path          : notebooks/04_regression.ipynb
 Purpose       : OLS youth_unemp_rate ~ social_spending + gdp_pc (modèle 1), puis avec indicatrices d'année (modèle 2)
 Depends on    : [ARTIFACT-006]
 Inputs        : data/clean/merged_dataset.csv (SHA256: ee2e7c2960285eb13b852a736e92955c86cbc7cb5365bc409a7942d8b8dcdb48)
-Outputs       : notebooks/04_regression.ipynb (SHA256: 821f59f8bfbf059cf6802c3f087805bd98495f20d50b41fae5babeaa066fd463)
-                outputs/regression_summary.txt (SHA256: bb00a3d340ba7aaf3386a7afc66037901c99a414445829bb6422af49fb3fe24d ; contient la date et l'heure du run)
+Outputs       : notebooks/04_regression.ipynb (SHA256: 7605057f95c4e6aa3d7d97f35deec64e1abb764eb5f78cdf2d97009a1ffaea09)
+                outputs/regression_summary.txt (SHA256: efed39033631d067b5c5b4a9b99bd54edcee57ee463336f71b55b0cd54f6aee5 ; contient la date et l'heure du run)
                 outputs/fig4_residuals.png (SHA256: ef71d2eae1e6da68f7f1de09d583a44b2efa7d7c79c346049db26dd5226e46c2)
 Run command   : .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/04_regression.ipynb
 Expected      : R² entre 0.10 et 0.60 (STOP si < 0 ou > 0.90) ; N = 432 (la plage 500-700 de l'exemple du
@@ -191,6 +191,29 @@ Actual        : N = 432, 27 groupes. Modèle 1 : R² = 0.1375 ; social 0.169626 
 Random seed   : 42
 Dependencies  : pandas==2.2.3, numpy==1.26.0, scipy==1.16.3, statsmodels==0.14.6, matplotlib==3.8.0, jupyter==1.0.0
 Execution time : 14s
-Executed at   : 2026-12-07 12:38 Europe/Paris
+Executed at   : 2026-12-07 (ré-exécuté après reformulation sur le test F du modèle 2 ; résultats inchangés)
+Status        : RUNS
+
+[ARTIFACT-009]
+Type          : config (documentation)
+Path          : README.md + docs/analytical_summary.md + LICENSE
+Purpose       : Documentation autoportante du repo pour un lecteur externe, licence MIT
+Depends on    : [ARTIFACT-006], [ARTIFACT-007], [ARTIFACT-008]
+Inputs        : notebooks/04_regression.ipynb (SHA256: 7605057f95c4e6aa3d7d97f35deec64e1abb764eb5f78cdf2d97009a1ffaea09)
+Outputs       : 
+                README.md (SHA256: 0d1c0bf4548b44a2adadbef6b778c243ab02aa57f30e1366cc3d4191e3234aee)
+                docs/analytical_summary.md (SHA256: eef27b8c70cff33dcea8265419c36441ba750281d272f42bc6a9275c3c00fc54)
+                LICENSE (SHA256: fabe02619372bbbcef227f09c681133be7f5eacbeff627aa04a346376b46f640)
+Run command   : - (fichiers rédigés ; contrôles automatiques exécutés en G8)
+Expected      : aucun placeholder ni crochet ; aucun chemin personnel ; nombres des résultats présents dans
+                les sorties ; arborescence conforme au repo
+Actual        : 0 crochet ; 0 chemin personnel ; 0 email ; décimaux des résultats : 28/28 (README) et
+                51/51 (synthèse) ; arborescence conforme ; activation PowerShell testée.
+                Non testé : commandes macOS/Linux ; clone depuis GitHub (repo non publié) ;
+                séquence complète d'installation (prévue en G9).
+Random seed   : -
+Dependencies  : -
+Execution time : -
+Executed at   : 2026-12-07 12:49 Europe/Paris
 Status        : RUNS
 
