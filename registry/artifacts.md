@@ -63,3 +63,22 @@ Dependencies  : pandas==2.2.3, jupyter==1.0.0
 Execution time : 15s
 Executed at   : 2026-12-07 12:00 Europe/Paris
 Status        : RUNS
+
+[ARTIFACT-003]
+Type          : notebook + dataset
+Path          : notebooks/02_data_cleaning.ipynb + data/clean/youth_unemp_clean.csv
+Purpose       : Nettoyage du dataset principal (UE-27, 2009-2025, une ligne par pays et année)
+Depends on    : [ARTIFACT-001], [ARTIFACT-002]
+Inputs        : data/raw/eurostat_youth_unemp.csv (SHA256: 876c87b498d2a37008abd32c62d70df8293170617822920f5166ae7c18098643)
+Outputs       : data/clean/youth_unemp_clean.csv (5953 octets, SHA256: 1a132e2ae461344d95604ead501154aa615bd252740fbba458028eb2b9a19ac0)
+                notebooks/02_data_cleaning.ipynb (SHA256: 8d57dd3455839787e5c665a58a116d858cdda8f7bb3be504c89b0e908a2935b2)
+Run command   : .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/02_data_cleaning.ipynb
+Expected      : 27 pays ; shape (459, 3) ; aucun NaN ; aucun doublon ; taux dans [0, 100]
+Actual        : 618 -> 469 (UE-27) -> 459 (2009-2025) ; shape (459, 3) ; 27 pays x 17 années ;
+                0 NaN ; 0 doublon ; taux 5.6 à 59.2 ; 459/459 valeurs identiques au brut ;
+                CSV au même SHA256 sur deux exécutions
+Random seed   : -
+Dependencies  : pandas==2.2.3, jupyter==1.0.0
+Execution time : 15s
+Executed at   : 2026-12-07 12:03 Europe/Paris
+Status        : RUNS
