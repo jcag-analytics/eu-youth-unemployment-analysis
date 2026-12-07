@@ -171,3 +171,26 @@ Execution time : 20s
 Executed at   : 2026-12-07 12:38 Europe/Paris (retouche demandée à la validation : légendes des figures 1, 2, 3, 5 et note M49)
 Status        : RUNS
 
+[ARTIFACT-008]
+Type          : notebook + model + figure
+Path          : notebooks/04_regression.ipynb
+Purpose       : OLS youth_unemp_rate ~ social_spending + gdp_pc (modèle 1), puis avec indicatrices d'année (modèle 2)
+Depends on    : [ARTIFACT-006]
+Inputs        : data/clean/merged_dataset.csv (SHA256: ee2e7c2960285eb13b852a736e92955c86cbc7cb5365bc409a7942d8b8dcdb48)
+Outputs       : notebooks/04_regression.ipynb (SHA256: 821f59f8bfbf059cf6802c3f087805bd98495f20d50b41fae5babeaa066fd463)
+                outputs/regression_summary.txt (SHA256: bb00a3d340ba7aaf3386a7afc66037901c99a414445829bb6422af49fb3fe24d ; contient la date et l'heure du run)
+                outputs/fig4_residuals.png (SHA256: ef71d2eae1e6da68f7f1de09d583a44b2efa7d7c79c346049db26dd5226e46c2)
+Run command   : .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/04_regression.ipynb
+Expected      : R² entre 0.10 et 0.60 (STOP si < 0 ou > 0.90) ; N = 432 (la plage 500-700 de l'exemple du
+                document ne s'applique plus, voir DEV-007 et DEV-009)
+Actual        : N = 432, 27 groupes. Modèle 1 : R² = 0.1375 ; social 0.169626 (p = 0.419432) ;
+                PIB -0.000263 (p = 0.043034) ; F = 2.265 (p = 0.12390) ; BP p = 0.083770 ; DW = 0.125.
+                Modèle 2 : R² = 0.2381 ; social 0.119577 (p = 0.573122) ; PIB -0.000196 (p = 0.082278) ;
+                BP p = 0.000631 ; DW = 0.105.
+                Deux exécutions : figure identique, résumé identique hors Date/Time.
+Random seed   : 42
+Dependencies  : pandas==2.2.3, numpy==1.26.0, scipy==1.16.3, statsmodels==0.14.6, matplotlib==3.8.0, jupyter==1.0.0
+Execution time : 14s
+Executed at   : 2026-12-07 12:38 Europe/Paris
+Status        : RUNS
+

@@ -75,3 +75,12 @@ Limite à reprendre en G7 : à prix courants, la série mêle croissance réelle
 - Réserve à la validation : la norme M49 est citée avec la page de l'ONU ouverte en session ;
   Chypre au Sud est une décision du projet.
 - Légende des figures 1, 2, 3 et 5 limitée à `une_rt_a` (demande à la validation G6).
+
+## DEV-013 — Spécification de la régression (G7) — demandé au lancement de G7
+- Modèle 1 : celui du code du document (résultat demandé). Modèle 2 : ajout d'indicatrices d'année.
+- Erreurs standard groupées par pays dans les deux (27 groupes, loi de Student à 26 degrés de liberté).
+- La phrase d'interprétation modèle du document n'est pas reprise : l'interprétation suit les résultats.
+- Ajouts : comparaison avec les erreurs classiques, autocorrélation et variance intra/inter-pays des
+  résidus, identification des observations à faible valeur ajustée.
+- Irlande et Luxembourg cités avec une page Eurostat ouverte et lue le 2026-12-07.
+
