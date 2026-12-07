@@ -10,3 +10,5 @@ data/raw/*.csv
 # (taille à vérifier avant chaque git add).
 .DS_Store
 .env
+# Journaux locaux d'installation et d'exécution, non versionnés (DEV-017).
+audit/

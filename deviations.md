@@ -103,3 +103,8 @@ Limite à reprendre en G7 : à prix courants, la série mêle croissance réelle
   d'interprétation remplacée.
 - README : ligne ajoutée pour le cas où PowerShell bloque `Activate.ps1`.
 
+
+## DEV-017 — `audit/` ajouté au `.gitignore` — autorisé avant G9
+- Dossier local de journaux (installation, exécution), jamais suivi par git ; ils peuvent contenir des
+  chemins personnels. Les fichiers restent sur le poste.
+- Avant le commit : aucun fichier suivi ne renvoie vers ce dossier.
