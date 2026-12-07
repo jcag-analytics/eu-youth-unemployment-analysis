@@ -108,3 +108,15 @@ Limite à reprendre en G7 : à prix courants, la série mêle croissance réelle
 - Dossier local de journaux (installation, exécution), jamais suivi par git ; ils peuvent contenir des
   chemins personnels. Les fichiers restent sur le poste.
 - Avant le commit : aucun fichier suivi ne renvoie vers ce dossier.
+
+## DEV-018 — Procédure du test à blanc (G9) — plan accepté à la validation de G8
+- Dossier neuf dans le dossier Temp de Windows (le document indiquait `/tmp/p2_cleanroom`).
+- Aucune suppression : le `rm -rf` du document contredit la règle sur les suppressions hors du projet.
+  Le dossier est à supprimer par l'auteur.
+- `.venv_clean` placé à côté du clone ; exécutables appelés directement, sans activation (PATH inchangé).
+- Cache `pip` vide et dossiers de configuration IPython, Jupyter et matplotlib neufs, pour ce test.
+- Constat : l'environnement de développement a `pip` 26.3, mis à jour dans `.venv` pendant G0 ; un
+  environnement neuf garde `pip` 25.0.1. `pip` n'est pas épinglé dans `requirements.txt`.
+- Constat : `nbconvert` affiche sous Windows deux avertissements en console (zmq Proactor ; noyau en TCP
+  non chiffré). Les gates précédentes ne les signalaient pas : la console n'était filtrée que sur les erreurs.
+

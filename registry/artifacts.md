@@ -217,3 +217,32 @@ Execution time : -
 Executed at   : 2026-12-07 13:11 Europe/Paris (conditions de validation de G8 ; tableaux et commandes vérifiés)
 Status        : RUNS
 
+[ARTIFACT-010]
+Type          : test (clean room)
+Path          : hors dépôt, dossier neuf %LOCALAPPDATA%\Temp\p2cr_20261207_1316
+Purpose       : Vérifier qu'un clone neuf, avec un environnement neuf, reproduit les résultats (Loi 0, point 10)
+Depends on    : [ARTIFACT-000] à [ARTIFACT-009]
+Inputs        : clone local du commit ce8f219 (29 fichiers suivis, aucun CSV brut)
+                requirements.txt (SHA256: 17422bd98a21b4d6c00b529c9c6efdb4e3f9fbefe3473851adb7da7d60f81dee)
+                bruts retéléchargés, identiques à la référence du 2026-12-07
+Outputs       : aucun fichier versionné ; journaux et comparaisons conservés dans le dossier de test
+Run command   : py -3.12 -m venv .venv_clean ; python -m pip install -r requirements.txt (cache vide) ;
+                3 scripts de collecte ; 4 x jupyter nbconvert --to notebook --execute --inplace
+Expected      : installation sans WARNING ni ERROR ; scripts et notebooks sans échec ; différences expliquées
+Actual        : pip : code 0, 391 s, 0 WARNING, 0 ERROR, 1 notice (version plus récente de pip) ; pip check OK.
+                Paquets : 113 contre 113, seule différence pip 25.0.1 (test) / 26.3 (développement).
+                Scripts : 3/3, empreintes identiques à la référence. Notebooks : 4/4, code 0.
+                19 fichiers comparés, 19 réécrits pendant le test : 3 CSV bruts, 4 CSV propres et 7 PNG
+                identiques octet pour octet ; regression_summary.txt identique hors Date/Time.
+                4 notebooks : octets différents (CRLF, horodatages, découpage des flux, heure statsmodels,
+                message de cache de polices) ; sources et sorties identiques après ces normalisations.
+                Console nbconvert : 2 avertissements par notebook (zmq Proactor ; noyau en TCP non chiffré),
+                reproduits avec l'environnement de développement.
+                0 chemin personnel dans les fichiers suivis et dans les sorties du test.
+                Non testé : clonage depuis GitHub, activation de l'environnement, macOS/Linux.
+Random seed   : 42 (notebooks)
+Dependencies  : requirements.txt
+Execution time : installation 391s ; notebooks 9s, 11s, 40s, 16s
+Executed at   : 2026-12-07 13:35 Europe/Paris
+Status        : RUNS
+
