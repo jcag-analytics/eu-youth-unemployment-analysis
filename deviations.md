@@ -58,3 +58,18 @@ Conséquence : la série s'arrête en 2024 ; le merge (G5) portera sur 2009-2024
 Le document ne donne ni unité ni agrégat. Retenu : `nama_10_pc`, clé `A.CP_PPS_EU27_2020_HAB.B1GQ.`
 (PIB par habitant en standards de pouvoir d'achat, prix courants). Seule cette série est téléchargée.
 Limite à reprendre en G7 : à prix courants, la série mêle croissance réelle et inflation.
+
+## DEV-011 — Choix des figures (G6) — propositions autorisées
+- Figures sur le chômage seul : `youth_unemp_clean.csv` (2009-2025). Figures croisées :
+  `merged_dataset.csv` (2009-2024). Le document chargeait uniquement le dataset fusionné.
+- Figures 1 à 5 et 7 ; la figure 6 (optionnelle) n'est pas produite, la figure des résidus (G7)
+  portant le total à 7.
+- Légende des sources : `spr_exp_type` au lieu de `spr_exp_sum` (DEV-009).
+
+## DEV-012 — Précisions de réalisation (G6) — à valider au checkpoint G6
+- Figure enregistrée avant `plt.show()` : l'ordre inverse produit un fichier vide.
+- Groupes de la figure 4 : sous-régions M49 de l'ONU (page lue le 2026-12-07) ; Chypre, classée en
+  Asie occidentale par M49, rattachée au groupe Sud par choix du projet.
+- Palette catégorielle testée pour le daltonisme au lieu de `tab10` (cité en exemple par le document) ;
+  YlOrRd conservée pour la figure 2.
+

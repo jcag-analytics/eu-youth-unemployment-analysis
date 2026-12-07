@@ -146,3 +146,28 @@ Dependencies  : pandas==2.2.3, jupyter==1.0.0
 Execution time : 11s (notebook complet)
 Executed at   : 2026-12-07 12:18 Europe/Paris
 Status        : RUNS
+
+[ARTIFACT-007]
+Type          : notebook + figure
+Path          : notebooks/03_exploratory_analysis.ipynb + outputs/fig*.png
+Purpose       : Analyse exploratoire et six figures à 150 dpi
+Depends on    : [ARTIFACT-003], [ARTIFACT-006]
+Inputs        : data/clean/youth_unemp_clean.csv (SHA256: 1a132e2ae461344d95604ead501154aa615bd252740fbba458028eb2b9a19ac0)
+                data/clean/merged_dataset.csv (SHA256: ee2e7c2960285eb13b852a736e92955c86cbc7cb5365bc409a7942d8b8dcdb48)
+Outputs       : notebooks/03_exploratory_analysis.ipynb (SHA256: 09b22853e35903ffc2ff4e4d559142d3cd56f887fbeaa73c3679df3da559c6c0)
+                outputs/fig1_youth_unemp_trends.png (122015 octets, SHA256: 92519224a4e236f97e4a158ca543e6b778f578d42c28b1280175dbca7a669306)
+                outputs/fig2_heatmap.png (229063 octets, SHA256: 55ec26bfb528d913864f37e8827471ecb6dffbc8a3ec43e348c1c597a59bbd16)
+                outputs/fig3_bar_last_year.png (70512 octets, SHA256: 871d03d19ca29733bb2bbfc00fac206fb3de9ce9015f89c83e5a7ea9239c3c55)
+                outputs/fig4_scatter_social_unemp.png (117498 octets, SHA256: 58046b8180c4544efac3cedce2223980f4993b046c760c0d19351de4a4e856c6)
+                outputs/fig5_boxplot_by_country.png (72231 octets, SHA256: 878a1490650988b36ffc1f36d163d677192751ce30c7c2cd963f629c5f2296b2)
+                outputs/fig7_corr_matrix.png (85348 octets, SHA256: fb79b8c22ed7de32414439e46070426f9e1f38c5ad5cf84bd6625e5b8c63d66f)
+Run command   : .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/03_exploratory_analysis.ipynb
+Expected      : 5 à 6 PNG non vides à 150 dpi, avec titre, axes, légende ou échelle et source
+Actual        : 6 PNG ; 6 images dans le notebook ; 0 erreur ; contrôle visuel après correction de deux
+                chevauchements ; PNG identiques sur deux exécutions ; 45 nombres des interprétations retrouvés
+Random seed   : 42 (bootstrap de l'intervalle de la figure 4)
+Dependencies  : pandas==2.2.3, numpy==1.26.0, matplotlib==3.8.0, seaborn==0.13.2, jupyter==1.0.0
+Execution time : 20s
+Executed at   : 2026-12-07 12:28 Europe/Paris
+Status        : RUNS
+
