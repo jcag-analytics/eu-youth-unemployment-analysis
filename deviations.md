@@ -2,13 +2,16 @@
 
 Le projet est conduit en 11 étapes verrouillées (G0 à G10), chacune validée avant la suivante.
 « Autorisé » signifie validé par l'auteur avant exécution ; seule exception : DEV-012, validé au point
-de contrôle de G6, après réalisation. Dans ce fichier, « le document » désigne le document de commande,
-qui fixe le plan initial ; dans les règles ci-dessous, « l'agent » désigne l'exécutant des étapes et
-« le commanditaire » l'auteur.
+de contrôle de G6, après réalisation. Dans ce fichier et dans les notebooks, « le document » désigne le
+document de commande, qui fixe le plan initial. L'agent désigne l'exécutant des étapes, l'assistant de
+programmation Claude Code (Anthropic) ; le commanditaire désigne l'auteur, qui rédige le document,
+valide chaque étape et décide des écarts.
 
 Règles citées, reprises du texte du document (les coupes sont marquées « (…) ») :
 
 - **R0.2** : « Reproductibilité stricte. Chaque artefact (notebook, script, dataset nettoyé, figure) doit pouvoir être régénéré par un tiers qui clone le repo. (…) Paths relatifs partout (…) »
+- **R0.4** : « Shapes et types vérifiés après chaque opération structurante. Après chaque chargement, merge, filtre, transformation, le code affiche df.shape, df.dtypes, df.head(3), df.isnull().sum(). (…) »
+- **R0.5** : « Plausibilité des données. Une donnée aberrante (taux de chômage > 100%, année dans le futur, pays inconnu dans la nomenclature) déclenche un stop. L'agent documente, propose une décision (filtrer / imputer / corriger), et attend l'autorisation. »
 - **R0.6** : « Pas d'importation de données non sourcées. Chaque dataset chargé porte dans le code un commentaire : URL de l'API Eurostat, date de récupération, hash SHA256 du fichier brut (…). Si la donnée change entre deux runs (Eurostat met à jour), le hash change, l'agent le voit et avertit. »
 - **R0.7** : « Stop sur échec de gate. (…) l'agent s'arrête, présente le problème, et attend la décision du commanditaire. Il ne passe pas à la gate suivante et ne « triche » pas en réduisant le périmètre pour contourner. »
 - **R0.9** : « Interdiction des dépendances inutiles. Chaque import dans requirements.txt doit être utilisé effectivement dans le code. (…) »

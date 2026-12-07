@@ -204,7 +204,7 @@ Purpose       : Documentation autoportante du repo pour un lecteur externe, lice
 Depends on    : [ARTIFACT-006], [ARTIFACT-007], [ARTIFACT-008]
 Inputs        : notebooks/04_regression.ipynb (SHA256: 7605057f95c4e6aa3d7d97f35deec64e1abb764eb5f78cdf2d97009a1ffaea09)
 Outputs       : 
-                README.md (SHA256: 9e7e0887a6d37cdb3e0b3c3145cefd83f9809caa25f388dee12e9ccf8af6e0ec)
+                README.md (SHA256: e56435c557d8b888ef729fa522b04e28bbd03259e614c50084ec0440cd8215b1)
                 docs/analytical_summary.md (SHA256: 79faaff424a326b3fce4cc18c822f8b40e2de0df7158452066f1b1f81a9ad55c)
                 LICENSE (SHA256: fabe02619372bbbcef227f09c681133be7f5eacbeff627aa04a346376b46f640)
 Run command   : - (fichiers rédigés ; contrôles automatiques exécutés en G8)
@@ -217,7 +217,7 @@ Actual        : 0 crochet ; 0 chemin personnel ; 0 email ; décimaux des résult
 Random seed   : -
 Dependencies  : -
 Execution time : -
-Executed at   : 2026-12-07 13:55 Europe/Paris (empreintes du registre revérifiées fichier par fichier)
+Executed at   : 2026-12-07 14:00 Europe/Paris (phrase ajoutée au README sous Méthodologie ; empreintes revérifiées)
 Status        : RUNS
 
 [ARTIFACT-010]
@@ -249,5 +249,8 @@ Random seed   : 42 (notebooks)
 Dependencies  : requirements.txt
 Execution time : installation 391s ; notebooks 9s, 11s, 40s, 16s
 Executed at   : 2026-12-07 13:35 Europe/Paris
+Note          : modifications postérieures au commit testé (ce8f219) = documents et une cellule de texte
+                du notebook 03, aucun code. Commits : 86f6015, 40ce1cd, 4eb52ba, 7f5d6c7 et le commit
+                qui ajoute cette ligne.
 Status        : RUNS
 
