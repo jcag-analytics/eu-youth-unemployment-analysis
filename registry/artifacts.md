@@ -21,3 +21,20 @@ Dependencies  : pandas==2.2.3, numpy==1.26.0, scipy==1.16.3, statsmodels==0.14.6
 Execution time : 294s (pip install)
 Executed at   : 2026-12-07 07:27 Europe/Paris
 Status        : RUNS
+
+[ARTIFACT-001]
+Type          : script + dataset
+Path          : (non créés : STOP en G1)
+Purpose       : Récupération API Eurostat une_rt_a (youth unemployment 15-24, UE-27, 2000-2025)
+Depends on    : [ARTIFACT-000]
+Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_a/A.PC.TOTAL.Y15-24.T.?format=SDMX-CSV&startPeriod=2000&endPeriod=2025
+Outputs       : -
+Run command   : -
+Expected      : Shape minimum (500, 5), colonnes incluant geo, TIME_PERIOD, OBS_VALUE
+Actual        : HTTP 400 INVALID_QUERY_NB_FILTERS. Diagnostic en mémoire avec la clé A.Y15-24.PC_ACT.T. :
+                HTTP 200, shape (618, 11) ; UE-27 : 469 valeurs, 27 pays seulement à partir de 2009
+Random seed   : -
+Dependencies  : pandas==2.2.3, requests==2.31.0
+Execution time : -
+Executed at   : 2026-12-07 11:48 Europe/Paris
+Status        : ERROR

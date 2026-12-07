@@ -23,6 +23,6 @@ Condition : chaque fichier < 10 Mo (à vérifier avant chaque git add). data/raw
 ## DEV-004 — Quatre notebooks (la mission en annonce 3)
 Les gates G2, G3, G6, G7, G9 et la checklist finale en exigent 4 ; R0.7 interdit de réduire le périmètre.
 
-## DEV-005 — `%matplotlib inline` requis (à appliquer en G6 et G7) — ajout à signaler
+## DEV-005 — `%matplotlib inline` requis (à appliquer en G6 et G7) — autorisé (validation G0)
 Avec matplotlib 3.8.0, matplotlib-inline 0.2.2 et ipython 9.19.1, `plt.show()` ne produisait que
 du texte. Avec la ligne magique, la sortie contient bien image/png (testé en G0).
