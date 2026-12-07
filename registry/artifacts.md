@@ -71,7 +71,8 @@ Purpose       : Nettoyage du dataset principal (UE-27, 2009-2025, une ligne par 
 Depends on    : [ARTIFACT-001], [ARTIFACT-002]
 Inputs        : data/raw/eurostat_youth_unemp.csv (SHA256: 876c87b498d2a37008abd32c62d70df8293170617822920f5166ae7c18098643)
 Outputs       : data/clean/youth_unemp_clean.csv (5953 octets, SHA256: 1a132e2ae461344d95604ead501154aa615bd252740fbba458028eb2b9a19ac0)
-                notebooks/02_data_cleaning.ipynb (SHA256: 8d57dd3455839787e5c665a58a116d858cdda8f7bb3be504c89b0e908a2935b2)
+                notebooks/02_data_cleaning.ipynb (SHA256: 14ba30f60b4f2557aff9b697e32888e872d6bc844a48c3da50e437cee99e31ee)
+                (hash mis à jour en G4 : sections ajoutées au notebook, ré-exécution ; CSV inchangé)
 Run command   : .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/02_data_cleaning.ipynb
 Expected      : 27 pays ; shape (459, 3) ; aucun NaN ; aucun doublon ; taux dans [0, 100]
 Actual        : 618 -> 469 (UE-27) -> 459 (2009-2025) ; shape (459, 3) ; 27 pays x 17 années ;
@@ -85,17 +86,43 @@ Status        : RUNS
 
 [ARTIFACT-004]
 Type          : script + dataset
-Path          : (non créés : STOP en G4)
-Purpose       : Dépenses de protection sociale (spr_exp_sum)
+Path          : scripts/02_fetch_social_spending.py + data/clean/social_spending_clean.csv
+Purpose       : Dépenses totales de protection sociale, % du PIB (spr_exp_type, remplace spr_exp_sum)
 Depends on    : [ARTIFACT-000]
-Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/spr_exp_sum/?format=SDMX-CSV&startPeriod=2000&endPeriod=2025
-Outputs       : -
-Run command   : -
-Expected      : dataset disponible, UE-27, période cohérente avec le dataset principal
-Actual        : HTTP 404 ERR_NOT_FOUND_2 : SPR_EXP_SUM is not available for dissemination ;
-                code absent du catalogue Eurostat. Décision de remplacement en attente.
+Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/spr_exp_type/A.TOTAL.PC_GDP.?format=SDMX-CSV&startPeriod=2000&endPeriod=2025
+                (Eurostat LAST UPDATE : 26/10/26 23:00:00)
+                data/raw/social_spending_raw.csv (SHA256: ceb6a0da3e1aed5a46d970720223a91bfd7a533f437361d32d4aea7eac46123d, non versionné)
+Outputs       : data/clean/social_spending_clean.csv (6051 octets, SHA256: 4b9e61b4462f44634c0b38bdc9cc88e2cd6cdd5bbe8f01d2225396c4218b3710)
+                scripts/02_fetch_social_spending.py (SHA256: e36ca177b4eca46a1d66cd0ff05c09aef5e51f79d23b44c09c96f54f1fb2779c)
+                notebooks/02_data_cleaning.ipynb (SHA256: 14ba30f60b4f2557aff9b697e32888e872d6bc844a48c3da50e437cee99e31ee)
+Run command   : .venv/Scripts/python scripts/02_fetch_social_spending.py && .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/02_data_cleaning.ipynb
+Expected      : 27 pays UE ; panel annuel complet ; période cohérente avec le dataset principal ; aucune valeur aberrante
+Actual        : brut (907, 10) ; propre (432, 3) ; 27 pays x 16 années (2009-2024) ; 0 doublon ; 0 code inconnu ;
+                11.63 à 38.05 ; marqueurs 17 p, 1 b ; 432/432 valeurs identiques au brut ; hash et alerte testés.
+                Run précédent : ERROR (spr_exp_sum en HTTP 404, voir DEV-009).
 Random seed   : -
-Dependencies  : pandas==2.2.3, requests==2.31.0
-Execution time : -
-Executed at   : 2026-12-07 12:07 Europe/Paris
-Status        : ERROR
+Dependencies  : pandas==2.2.3, requests==2.31.0, jupyter==1.0.0
+Execution time : 5s (collecte), 12s (notebook)
+Executed at   : 2026-12-07 12:14 Europe/Paris
+Status        : RUNS
+
+[ARTIFACT-005]
+Type          : script + dataset
+Path          : scripts/03_fetch_gdp_pc.py + data/clean/gdp_pc_clean.csv
+Purpose       : PIB par habitant en SPA, prix courants (nama_10_pc)
+Depends on    : [ARTIFACT-000]
+Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_pc/A.CP_PPS_EU27_2020_HAB.B1GQ.?format=SDMX-CSV&startPeriod=2000&endPeriod=2025
+                (Eurostat LAST UPDATE : 07/12/26 11:00:00)
+                data/raw/gdp_pc_raw.csv (SHA256: a4c5e420b6b1bcff2bc7d86362d3a8d914db8fb4728ee88b2984b0a436d29ec8, non versionné)
+Outputs       : data/clean/gdp_pc_clean.csv (7377 octets, SHA256: eb662bf8a602fdeae1b59a739f87f53140fbafbb528764ab25821d4330ce5af9)
+                scripts/03_fetch_gdp_pc.py (SHA256: 6baf8726ca8e81a763876fd98ea3462a30cdad6b76c378348c5d3ece7332aecd)
+                notebooks/02_data_cleaning.ipynb (SHA256: 14ba30f60b4f2557aff9b697e32888e872d6bc844a48c3da50e437cee99e31ee)
+Run command   : .venv/Scripts/python scripts/03_fetch_gdp_pc.py && .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/02_data_cleaning.ipynb
+Expected      : 27 pays UE ; panel annuel complet ; période cohérente avec le dataset principal ; aucune valeur aberrante
+Actual        : brut (1044, 10) ; propre (459, 3) ; 27 pays x 17 années (2009-2025) ; 0 doublon ; 0 code inconnu ;
+                10512.3 à 101645.4 ; marqueurs 22 p, 9 b ; 459/459 valeurs identiques au brut ; hash et alerte testés.
+Random seed   : -
+Dependencies  : pandas==2.2.3, requests==2.31.0, jupyter==1.0.0
+Execution time : 4s (collecte), 12s (notebook)
+Executed at   : 2026-12-07 12:14 Europe/Paris
+Status        : RUNS

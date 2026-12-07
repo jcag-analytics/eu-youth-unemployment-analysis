@@ -46,3 +46,15 @@ résumé analytique indiqueront 2009-2025.
 - Octets bruts de la réponse enregistrés tels quels, au lieu d'une réécriture par `to_csv`.
 - Chemins ancrés sur la racine du repo ; SHA256 complet au lieu des 16 premiers caractères.
 - Alerte si le SHA256 diffère de la référence (R0.6). Le fichier local est alors remplacé.
+
+## DEV-009 — `spr_exp_sum` remplacé par `spr_exp_type` (G4, 2026-12-07 12:14 Europe/Paris) — autorisé (« A »)
+`spr_exp_sum` : HTTP 404 « not available for dissemination », absent du catalogue Eurostat.
+Retenu : `spr_exp_type`, clé `A.TOTAL.PC_GDP.` (dépenses totales de protection sociale, % du PIB).
+Écartés : `spr_exp_func` (prestations seules ; 2025 entièrement estimé) ; `gov_10a_exp` GF10
+(administrations publiques seules, autre concept) ; `tps00098` (mêmes valeurs mais depuis 2013).
+Conséquence : la série s'arrête en 2024 ; le merge (G5) portera sur 2009-2024.
+
+## DEV-010 — Série du PIB par habitant précisée (G4) — autorisé (« PIB OK »)
+Le document ne donne ni unité ni agrégat. Retenu : `nama_10_pc`, clé `A.CP_PPS_EU27_2020_HAB.B1GQ.`
+(PIB par habitant en standards de pouvoir d'achat, prix courants). Seule cette série est téléchargée.
+Limite à reprendre en G7 : à prix courants, la série mêle croissance réelle et inflation.
