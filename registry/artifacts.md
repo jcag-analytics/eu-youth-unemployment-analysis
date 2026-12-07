@@ -43,3 +43,23 @@ Dependencies  : pandas==2.2.3, requests==2.31.0
 Execution time : 7s
 Executed at   : 2026-12-07 11:54 Europe/Paris
 Status        : RUNS
+
+[ARTIFACT-002]
+Type          : notebook
+Path          : notebooks/01_data_validation.ipynb
+Purpose       : Validation d'intégrité et de plausibilité des données brutes avant nettoyage
+Depends on    : [ARTIFACT-001]
+Inputs        : data/raw/eurostat_youth_unemp.csv (SHA256: 876c87b498d2a37008abd32c62d70df8293170617822920f5166ae7c18098643)
+Outputs       : notebooks/01_data_validation.ipynb avec sorties (SHA256: afbe32b10560f612731e0e04fd92279006e6d9e9d25d895baf379373fe8ce5ad)
+                (le hash change à chaque exécution : horodatages dans les métadonnées)
+Run command   : .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/01_data_validation.ipynb
+Expected      : exécution sans erreur ; 27 pays UE ; aucun taux hors [0, 100] ; aucun code inconnu ;
+                panel 2009-2025 complet (459)
+Actual        : 8 cellules de code, 0 erreur, 0 stderr ; shape (618, 11) ; 37 geo dont 27/27 UE ;
+                0 code inconnu ; 0 taux hors bornes ; 0 doublon ; années 2003-2025 ;
+                459 observations UE-27 2009-2025 ; 29 marquées (19 b, 10 d)
+Random seed   : -
+Dependencies  : pandas==2.2.3, jupyter==1.0.0
+Execution time : 15s
+Executed at   : 2026-12-07 12:00 Europe/Paris
+Status        : RUNS
