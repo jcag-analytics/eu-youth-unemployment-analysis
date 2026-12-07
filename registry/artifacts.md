@@ -71,8 +71,8 @@ Purpose       : Nettoyage du dataset principal (UE-27, 2009-2025, une ligne par 
 Depends on    : [ARTIFACT-001], [ARTIFACT-002]
 Inputs        : data/raw/eurostat_youth_unemp.csv (SHA256: 876c87b498d2a37008abd32c62d70df8293170617822920f5166ae7c18098643)
 Outputs       : data/clean/youth_unemp_clean.csv (5953 octets, SHA256: 1a132e2ae461344d95604ead501154aa615bd252740fbba458028eb2b9a19ac0)
-                notebooks/02_data_cleaning.ipynb (SHA256: 14ba30f60b4f2557aff9b697e32888e872d6bc844a48c3da50e437cee99e31ee)
-                (hash mis à jour en G4 : sections ajoutées au notebook, ré-exécution ; CSV inchangé)
+                notebooks/02_data_cleaning.ipynb (SHA256: a71b336f23998f7e1cfaf55888a4163552963ca0170037358c59df1b8cbdb873)
+                (hash mis à jour en G4 et G5 : sections ajoutées au notebook, ré-exécution ; CSV inchangé)
 Run command   : .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/02_data_cleaning.ipynb
 Expected      : 27 pays ; shape (459, 3) ; aucun NaN ; aucun doublon ; taux dans [0, 100]
 Actual        : 618 -> 469 (UE-27) -> 459 (2009-2025) ; shape (459, 3) ; 27 pays x 17 années ;
@@ -94,7 +94,7 @@ Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/sp
                 data/raw/social_spending_raw.csv (SHA256: ceb6a0da3e1aed5a46d970720223a91bfd7a533f437361d32d4aea7eac46123d, non versionné)
 Outputs       : data/clean/social_spending_clean.csv (6051 octets, SHA256: 4b9e61b4462f44634c0b38bdc9cc88e2cd6cdd5bbe8f01d2225396c4218b3710)
                 scripts/02_fetch_social_spending.py (SHA256: e36ca177b4eca46a1d66cd0ff05c09aef5e51f79d23b44c09c96f54f1fb2779c)
-                notebooks/02_data_cleaning.ipynb (SHA256: 14ba30f60b4f2557aff9b697e32888e872d6bc844a48c3da50e437cee99e31ee)
+                notebooks/02_data_cleaning.ipynb (SHA256: a71b336f23998f7e1cfaf55888a4163552963ca0170037358c59df1b8cbdb873)
 Run command   : .venv/Scripts/python scripts/02_fetch_social_spending.py && .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/02_data_cleaning.ipynb
 Expected      : 27 pays UE ; panel annuel complet ; période cohérente avec le dataset principal ; aucune valeur aberrante
 Actual        : brut (907, 10) ; propre (432, 3) ; 27 pays x 16 années (2009-2024) ; 0 doublon ; 0 code inconnu ;
@@ -116,7 +116,7 @@ Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/na
                 data/raw/gdp_pc_raw.csv (SHA256: a4c5e420b6b1bcff2bc7d86362d3a8d914db8fb4728ee88b2984b0a436d29ec8, non versionné)
 Outputs       : data/clean/gdp_pc_clean.csv (7377 octets, SHA256: eb662bf8a602fdeae1b59a739f87f53140fbafbb528764ab25821d4330ce5af9)
                 scripts/03_fetch_gdp_pc.py (SHA256: 6baf8726ca8e81a763876fd98ea3462a30cdad6b76c378348c5d3ece7332aecd)
-                notebooks/02_data_cleaning.ipynb (SHA256: 14ba30f60b4f2557aff9b697e32888e872d6bc844a48c3da50e437cee99e31ee)
+                notebooks/02_data_cleaning.ipynb (SHA256: a71b336f23998f7e1cfaf55888a4163552963ca0170037358c59df1b8cbdb873)
 Run command   : .venv/Scripts/python scripts/03_fetch_gdp_pc.py && .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/02_data_cleaning.ipynb
 Expected      : 27 pays UE ; panel annuel complet ; période cohérente avec le dataset principal ; aucune valeur aberrante
 Actual        : brut (1044, 10) ; propre (459, 3) ; 27 pays x 17 années (2009-2025) ; 0 doublon ; 0 code inconnu ;
@@ -125,4 +125,24 @@ Random seed   : -
 Dependencies  : pandas==2.2.3, requests==2.31.0, jupyter==1.0.0
 Execution time : 4s (collecte), 12s (notebook)
 Executed at   : 2026-12-07 12:14 Europe/Paris
+Status        : RUNS
+
+[ARTIFACT-006]
+Type          : dataset
+Path          : data/clean/merged_dataset.csv
+Purpose       : Dataset d'analyse : chômage des jeunes, dépenses sociales et PIB par habitant par (pays, année)
+Depends on    : [ARTIFACT-003], [ARTIFACT-004], [ARTIFACT-005]
+Inputs        : data/clean/youth_unemp_clean.csv (SHA256: 1a132e2ae461344d95604ead501154aa615bd252740fbba458028eb2b9a19ac0)
+                data/clean/social_spending_clean.csv (SHA256: 4b9e61b4462f44634c0b38bdc9cc88e2cd6cdd5bbe8f01d2225396c4218b3710)
+                data/clean/gdp_pc_clean.csv (SHA256: eb662bf8a602fdeae1b59a739f87f53140fbafbb528764ab25821d4330ce5af9)
+Outputs       : data/clean/merged_dataset.csv (11662 octets, SHA256: ee2e7c2960285eb13b852a736e92955c86cbc7cb5365bc409a7942d8b8dcdb48)
+                notebooks/02_data_cleaning.ipynb (SHA256: a71b336f23998f7e1cfaf55888a4163552963ca0170037358c59df1b8cbdb873)
+Run command   : .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/02_data_cleaning.ipynb
+Expected      : 27 pays ; aucun doublon ; aucun NaN ; perte <= 30 % des observations de chômage
+Actual        : shape (432, 5) ; 27/27 pays ; 2009-2024 ; 0 doublon ; 0 NaN ; 27/459 perdues (5.9 %, année 2025) ;
+                valeurs identiques aux trois sources ; même SHA256 sur deux exécutions
+Random seed   : -
+Dependencies  : pandas==2.2.3, jupyter==1.0.0
+Execution time : 11s (notebook complet)
+Executed at   : 2026-12-07 12:18 Europe/Paris
 Status        : RUNS
