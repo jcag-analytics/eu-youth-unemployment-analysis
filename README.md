@@ -59,7 +59,7 @@ eu-youth-unemployment-analysis/
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
-├── deviations.md                 écarts par rapport à la commande, avec leurs motifs
+├── deviations.md                 écarts par rapport au plan initial du projet, avec leurs motifs
 ├── .gitignore
 ├── .gitattributes                fins de ligne LF
 ├── scripts/
@@ -93,13 +93,15 @@ eu-youth-unemployment-analysis/
     └── artifacts.md              journal d'exécution des artefacts
 ```
 
-Les numéros de figures suivent la commande : deux fichiers portent le numéro 4 et la figure 6, optionnelle, n'a pas été produite.
+Les numéros de figures suivent le plan initial du projet : deux fichiers portent le numéro 4 et la figure 6, optionnelle, n'a pas été produite.
 
 ## Reproduire l'analyse
 
 Prérequis : git et Python 3.12 (versions testées avec Python 3.12.10).
 
 ### Windows (PowerShell)
+
+Si PowerShell bloque `Activate.ps1`, lancer d'abord, dans la même fenêtre : `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` (le réglage disparaît à la fermeture de la fenêtre ; une stratégie de groupe peut l'emporter).
 
 ```powershell
 git clone https://github.com/jcag-analytics/eu-youth-unemployment-analysis.git

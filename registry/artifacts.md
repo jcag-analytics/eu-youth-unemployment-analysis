@@ -154,11 +154,11 @@ Purpose       : Analyse exploratoire et six figures à 150 dpi
 Depends on    : [ARTIFACT-003], [ARTIFACT-006]
 Inputs        : data/clean/youth_unemp_clean.csv (SHA256: 1a132e2ae461344d95604ead501154aa615bd252740fbba458028eb2b9a19ac0)
                 data/clean/merged_dataset.csv (SHA256: ee2e7c2960285eb13b852a736e92955c86cbc7cb5365bc409a7942d8b8dcdb48)
-Outputs       : notebooks/03_exploratory_analysis.ipynb (SHA256: c2135f38f9f61d1a58fb611f7a7e3e67b6fb1c66151455a507784533bcd30043)
+Outputs       : notebooks/03_exploratory_analysis.ipynb (SHA256: e85d231cdd77154bcbaf8d66338e9951503f635214026a9b406cb42436358c54)
                 outputs/fig1_youth_unemp_trends.png (119721 octets, SHA256: bffc786e9cf05782469378b0491585cf2ced8d6e338752d69a3b0603679c899f)
                 outputs/fig2_heatmap.png (226704 octets, SHA256: b185c490a225a9c30aa24a0d5cea670d84cc0eb3375ead8aad01a980cef9088a)
                 outputs/fig3_bar_last_year.png (68226 octets, SHA256: b56a33a06e789019b38570190eade1bc488563eaee212bf35356f7eeb4ed8df6)
-                outputs/fig4_scatter_social_unemp.png (117498 octets, SHA256: 58046b8180c4544efac3cedce2223980f4993b046c760c0d19351de4a4e856c6)
+                outputs/fig4_scatter_social_unemp.png (116387 octets, SHA256: 6250947c150c53086be1c5c8466839b300d50bf9a4d8bdc2694513c60926f4d4)
                 outputs/fig5_boxplot_by_country.png (70075 octets, SHA256: 9bd311806945974b375c1b421789386f1a9738c3afe046fbc77f7bccbe1357cd)
                 outputs/fig7_corr_matrix.png (85348 octets, SHA256: fb79b8c22ed7de32414439e46070426f9e1f38c5ad5cf84bd6625e5b8c63d66f)
 Run command   : .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/03_exploratory_analysis.ipynb
@@ -168,7 +168,7 @@ Actual        : 6 PNG ; 6 images dans le notebook ; 0 erreur ; contrôle visuel 
 Random seed   : 42 (bootstrap de l'intervalle de la figure 4)
 Dependencies  : pandas==2.2.3, numpy==1.26.0, matplotlib==3.8.0, seaborn==0.13.2, jupyter==1.0.0
 Execution time : 20s
-Executed at   : 2026-12-07 12:38 Europe/Paris (retouche demandée à la validation : légendes des figures 1, 2, 3, 5 et note M49)
+Executed at   : 2026-12-07 13:11 Europe/Paris (légende de la figure 4, nuage de points : nama_10_pc retiré ; les autres figures sont identiques)
 Status        : RUNS
 
 [ARTIFACT-008]
@@ -201,8 +201,8 @@ Purpose       : Documentation autoportante du repo pour un lecteur externe, lice
 Depends on    : [ARTIFACT-006], [ARTIFACT-007], [ARTIFACT-008]
 Inputs        : notebooks/04_regression.ipynb (SHA256: 7605057f95c4e6aa3d7d97f35deec64e1abb764eb5f78cdf2d97009a1ffaea09)
 Outputs       : 
-                README.md (SHA256: 0d1c0bf4548b44a2adadbef6b778c243ab02aa57f30e1366cc3d4191e3234aee)
-                docs/analytical_summary.md (SHA256: eef27b8c70cff33dcea8265419c36441ba750281d272f42bc6a9275c3c00fc54)
+                README.md (SHA256: e1a68fe44cfc7e111fab16dc7e2804791f06f8318945ee99fbfaab6ecb5b78d3)
+                docs/analytical_summary.md (SHA256: 79faaff424a326b3fce4cc18c822f8b40e2de0df7158452066f1b1f81a9ad55c)
                 LICENSE (SHA256: fabe02619372bbbcef227f09c681133be7f5eacbeff627aa04a346376b46f640)
 Run command   : - (fichiers rédigés ; contrôles automatiques exécutés en G8)
 Expected      : aucun placeholder ni crochet ; aucun chemin personnel ; nombres des résultats présents dans
@@ -214,6 +214,6 @@ Actual        : 0 crochet ; 0 chemin personnel ; 0 email ; décimaux des résult
 Random seed   : -
 Dependencies  : -
 Execution time : -
-Executed at   : 2026-12-07 12:49 Europe/Paris
+Executed at   : 2026-12-07 13:11 Europe/Paris (conditions de validation de G8 ; tableaux et commandes vérifiés)
 Status        : RUNS
 

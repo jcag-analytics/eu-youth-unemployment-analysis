@@ -91,3 +91,15 @@ Limite à reprendre en G7 : à prix courants, la série mêle croissance réelle
 - Ajout : mentions de réutilisation Eurostat (source, modifications, non-responsabilité), d'après la
   notice <https://ec.europa.eu/eurostat/help/copyright-notice> lue le 2026-12-07.
 
+## DEV-015 — Message du commit G8 inexact — signalé à la validation de G8
+- Le commit `4184f94` s'intitule « G8: README + analytical summary + docstrings », mais aucune docstring
+  n'y a été modifiée : les en-têtes des scripts étaient déjà en place.
+- L'historique n'est pas réécrit.
+
+## DEV-016 — Retouches demandées à la validation de G8
+- Figure 4 (nuage de points) : légende limitée à `une_rt_a` et `spr_exp_type` ; aucune des 432
+  observations tracées n'avait été écartée faute de PIB (vérifié).
+- README et synthèse : « la commande » remplacé par « le plan initial du projet » ; phrase sur l'exemple
+  d'interprétation remplacée.
+- README : ligne ajoutée pour le cas où PowerShell bloque `Activate.ps1`.
+

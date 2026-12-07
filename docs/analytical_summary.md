@@ -16,7 +16,7 @@ L'objectif est descriptif. Aucun des résultats ci-dessous n'identifie un effet 
 
 Récupération le 2026-12-07 par l'API SDMX d'Eurostat. Les empreintes SHA256 de référence figurent dans les scripts et dans `registry/artifacts.md`.
 
-Deux choix s'écartent de la commande initiale (détails dans `deviations.md`) :
+Deux choix s'écartent du plan initial du projet (détails dans `deviations.md`) :
 
 - **La période commence en 2009** et non en 2000 : la série `une_rt_a` ne contient les 27 pays qu'à partir de cette année. La série historique n'a pas été raccordée, les deux séries différant sur leurs années communes.
 - **`spr_exp_type` remplace `spr_exp_sum`**, qui n'est plus diffusé par Eurostat.
@@ -67,7 +67,7 @@ Les deux tests F portent sur des ensembles de coefficients différents et ne se 
 
 ### 5.3 Lecture
 
-**Dépenses de protection sociale.** Dans les deux modèles, l'intervalle de confiance couvre des valeurs négatives comme positives : les données ne permettent pas de conclure à une association, dans un sens ou dans l'autre. Elles ne démontrent pas non plus son absence. La commande proposait comme exemple de phrase une baisse du chômage associée à une hausse des dépenses ; les résultats ne la soutiennent pas.
+**Dépenses de protection sociale.** Dans les deux modèles, l'intervalle de confiance couvre des valeurs négatives comme positives : les données ne permettent pas de conclure à une association, dans un sens ou dans l'autre. Elles ne démontrent pas non plus son absence. Les résultats ne permettent pas de conclure à une baisse du chômage associée à une hausse des dépenses, l'intervalle de confiance contenant des valeurs négatives et positives.
 
 **PIB par habitant.** Le modèle 1 estime une association négative, avec une p-value proche du seuil de 5 %. Trois éléments invitent à ne pas la tenir pour établie : le test d'ensemble du modèle 1 a une p-value de 0.12390 ; avec les indicatrices d'année, la p-value du PIB passe à 0.082278 ; le nombre de groupes est modeste.
 
@@ -116,4 +116,4 @@ Ces analyses n'ont **pas** été réalisées :
 ## 9. Traçabilité
 
 - `registry/artifacts.md` : pour chaque artefact, entrées, sorties, empreintes, commande et date d'exécution.
-- `deviations.md` : chaque écart par rapport à la commande, avec son motif.
+- `deviations.md` : chaque écart par rapport au plan initial du projet, avec son motif.
