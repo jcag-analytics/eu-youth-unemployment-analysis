@@ -31,6 +31,7 @@ API_URL = (
     f"{SERIES_KEY}?format=SDMX-CSV&startPeriod={START_PERIOD}&endPeriod={END_PERIOD}"
 )
 # Seconds before giving up on the Eurostat server.
+# R0.3 : 120 s is a wide margin for a slow download; the value was not measured.
 TIMEOUT_S = 120
 # Columns the downstream notebooks rely on.
 REQUIRED_COLUMNS = {"geo", "TIME_PERIOD", "OBS_VALUE"}
@@ -91,6 +92,7 @@ def main() -> None:
     print(f"Shape: {df.shape}")
     print(f"Columns: {df.columns.tolist()}")
     print(f"Dtypes:\n{df.dtypes}")
+    # R0.3 : 3 rows, the number set by rule R0.4 (df.head(3)).
     print(f"Head:\n{df.head(3).to_string()}")
     print(f"Missing values:\n{df.isnull().sum()}")
     print(f"Eurostat LAST UPDATE: {last_update}")

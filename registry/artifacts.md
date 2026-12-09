@@ -3,6 +3,44 @@
 # Statuts : RUNS, ERROR, OUTPUT-ABERRANT, UNVERIFIED.
 # Les étapes (G0 à G10), les règles R0.x et les écarts DEV-NNN sont définis dans ../deviations.md.
 
+```bash
+# Revérification des empreintes. Depuis la racine d'un clone, avant toute réexécution (les notebooks et le résumé
+# de régression contiennent des horodatages). Attendu : « 0 périmée(s) », code retour 0. Sur un clone neuf,
+# 5 mentions de fichiers bruts, non versionnés, sont « absentes » jusqu'au lancement des scripts de collecte.
+# Une fois les scripts de collecte relancés, une empreinte brute périmée peut venir d'une révision des données par Eurostat
+# (voir README), et non d'une erreur du dépôt.
+# Limite : contrôle les mentions « SHA256: » des fiches et les tailles en octets qui les accompagnent ; ne dit
+# rien des fichiers sans empreinte au registre ni de la manière dont ils ont été produits.
+python -X utf8 - <<'EOF'
+import hashlib, os, re, sys
+PATHS = re.compile(r"(?:notebooks|outputs|docs|data|scripts)/[\w./\-]*\w\.\w+|README\.md|LICENSE|requirements\.txt|\.gitignore|\.gitattributes|\bscript(?= \()")
+checked, stale, absent = 0, [], []
+text = open("registry/artifacts.md", encoding="utf-8").read()
+for block in re.split(r"(?m)^(?=\[ARTIFACT-\d)", text)[1:]:
+    name = block[1:13]
+    for match in re.finditer(r"SHA256: ([0-9a-f]{64})", block):
+        before = block[:match.start()]
+        last = list(PATHS.finditer(before))[-1]
+        path = last.group(0)
+        if path == "script":
+            path = re.search(r"scripts/[\w.\-]+\.py", block).group(0)
+        if not os.path.exists(path):
+            absent.append((name, path))
+            continue
+        checked += 1
+        data = open(path, "rb").read()
+        size = re.search(r"\((\d+) octets", before[last.end():])
+        if hashlib.sha256(data).hexdigest() != match.group(1) or (size and int(size.group(1)) != len(data)):
+            stale.append((name, path))
+print(f"{checked} mention(s) vérifiée(s), {len(stale)} périmée(s), {len(absent)} absente(s)")
+for item in stale:
+    print("  périmée :", *item)
+for item in absent:
+    print("  absente :", *item)
+sys.exit(1 if stale else 0)
+EOF
+```
+
 [ARTIFACT-000]
 Type          : config
 Path          : requirements.txt + .gitignore + .gitattributes
@@ -33,7 +71,8 @@ Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/un
                 (Eurostat LAST UPDATE : 06/11/26 23:00:00)
 Outputs       : data/raw/eurostat_youth_unemp.csv (44700 octets, non versionné)
                 (SHA256: 876c87b498d2a37008abd32c62d70df8293170617822920f5166ae7c18098643)
-                script (SHA256: a7ab9822d3dae83eb541c762eae57b30b90f2d6e93ed2998a796ffbf39ec67f1)
+                script (SHA256: b9bed6c3cbc71b95e3daea9433d64437f01dddc8e61c1f520aa396b2d9d0727f)
+                (empreinte du 2026-12-07 17:55 : commentaires ajoutés, code inchangé, pas de relance ; DEV-022)
 Run command   : .venv/Scripts/python scripts/01_fetch_eurostat_youth_unemp.py
 Expected      : Shape minimum (500, 5), colonnes incluant geo, TIME_PERIOD, OBS_VALUE
 Actual        : Shape (618, 11) ; colonnes présentes ; UE-27 : 469 valeurs, dont 459 sur 2009-2025
@@ -52,7 +91,8 @@ Path          : notebooks/01_data_validation.ipynb
 Purpose       : Validation d'intégrité et de plausibilité des données brutes avant nettoyage
 Depends on    : [ARTIFACT-001]
 Inputs        : data/raw/eurostat_youth_unemp.csv (SHA256: 876c87b498d2a37008abd32c62d70df8293170617822920f5166ae7c18098643)
-Outputs       : notebooks/01_data_validation.ipynb avec sorties (SHA256: afbe32b10560f612731e0e04fd92279006e6d9e9d25d895baf379373fe8ce5ad)
+Outputs       : notebooks/01_data_validation.ipynb avec sorties (SHA256: c984d8d5e591b0a0e3d70c73be0b874539e9093d4c3c323886bf7f3f257a2f1b)
+                (empreinte du 2026-12-07 17:55 : commentaires ajoutés, code inchangé, puis notebook réexécuté le 2026-12-07 à 17:31 ; DEV-022)
                 (le hash change à chaque exécution : horodatages dans les métadonnées)
 Run command   : .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/01_data_validation.ipynb
 Expected      : exécution sans erreur ; 27 pays UE ; aucun taux hors [0, 100] ; aucun code inconnu ;
@@ -64,6 +104,7 @@ Random seed   : -
 Dependencies  : pandas==2.2.3, jupyter==1.0.0
 Execution time : 15s
 Executed at   : 2026-12-07 12:00 Europe/Paris
+Réexécution   : 2026-12-07 17:31 Europe/Paris, après DEV-022 (contrôle des sorties : voir DEV-022) ; « Execution time » et « Executed at » ci-dessus décrivent un run antérieur à cette réexécution.
 Status        : RUNS
 
 [ARTIFACT-003]
@@ -73,7 +114,8 @@ Purpose       : Nettoyage du dataset principal (UE-27, 2009-2025, une ligne par 
 Depends on    : [ARTIFACT-001], [ARTIFACT-002]
 Inputs        : data/raw/eurostat_youth_unemp.csv (SHA256: 876c87b498d2a37008abd32c62d70df8293170617822920f5166ae7c18098643)
 Outputs       : data/clean/youth_unemp_clean.csv (5953 octets, SHA256: 1a132e2ae461344d95604ead501154aa615bd252740fbba458028eb2b9a19ac0)
-                notebooks/02_data_cleaning.ipynb (SHA256: a71b336f23998f7e1cfaf55888a4163552963ca0170037358c59df1b8cbdb873)
+                notebooks/02_data_cleaning.ipynb (SHA256: 80c38a2c7dbb5acc8a28acaad18520be470956d03ba6ed584af4b6accce1502f)
+                (empreinte du 2026-12-07 17:55 : code modifié puis notebook réexécuté le 2026-12-07 à 17:31 ; DEV-022)
                 (hash mis à jour en G4 et G5 : sections ajoutées au notebook, ré-exécution ; CSV inchangé)
 Run command   : .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/02_data_cleaning.ipynb
 Expected      : 27 pays ; shape (459, 3) ; aucun NaN ; aucun doublon ; taux dans [0, 100]
@@ -84,6 +126,7 @@ Random seed   : -
 Dependencies  : pandas==2.2.3, jupyter==1.0.0
 Execution time : 15s
 Executed at   : 2026-12-07 12:03 Europe/Paris
+Réexécution   : 2026-12-07 17:31 Europe/Paris, après DEV-022 (contrôle des sorties : voir DEV-022) ; « Execution time » et « Executed at » ci-dessus décrivent un run antérieur à cette réexécution.
 Status        : RUNS
 
 [ARTIFACT-004]
@@ -95,8 +138,10 @@ Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/sp
                 (Eurostat LAST UPDATE : 26/10/26 23:00:00)
                 data/raw/social_spending_raw.csv (SHA256: ceb6a0da3e1aed5a46d970720223a91bfd7a533f437361d32d4aea7eac46123d, non versionné)
 Outputs       : data/clean/social_spending_clean.csv (6051 octets, SHA256: 4b9e61b4462f44634c0b38bdc9cc88e2cd6cdd5bbe8f01d2225396c4218b3710)
-                scripts/02_fetch_social_spending.py (SHA256: e36ca177b4eca46a1d66cd0ff05c09aef5e51f79d23b44c09c96f54f1fb2779c)
-                notebooks/02_data_cleaning.ipynb (SHA256: a71b336f23998f7e1cfaf55888a4163552963ca0170037358c59df1b8cbdb873)
+                scripts/02_fetch_social_spending.py (SHA256: 2112e5b5213a56256aecd88dfc725d00212111a2bb04b31067657f10254aaa9d)
+                (empreinte du 2026-12-07 17:55 : commentaires ajoutés, code inchangé, pas de relance ; DEV-022)
+                notebooks/02_data_cleaning.ipynb (SHA256: 80c38a2c7dbb5acc8a28acaad18520be470956d03ba6ed584af4b6accce1502f)
+                (empreinte du 2026-12-07 17:55 : code modifié puis notebook réexécuté le 2026-12-07 à 17:31 ; DEV-022)
 Run command   : .venv/Scripts/python scripts/02_fetch_social_spending.py && .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/02_data_cleaning.ipynb
 Expected      : 27 pays UE ; panel annuel complet ; période cohérente avec le dataset principal ; aucune valeur aberrante
 Actual        : brut (907, 10) ; propre (432, 3) ; 27 pays x 16 années (2009-2024) ; 0 doublon ; 0 code inconnu ;
@@ -106,6 +151,7 @@ Random seed   : -
 Dependencies  : pandas==2.2.3, requests==2.31.0, jupyter==1.0.0
 Execution time : 5s (collecte), 12s (notebook)
 Executed at   : 2026-12-07 12:14 Europe/Paris
+Réexécution   : notebook réexécuté le 2026-12-07 à 17:31, après DEV-022 (contrôle des sorties : voir DEV-022) ; script non relancé : « Execution time » et « Executed at » ci-dessus restent ceux de la collecte (script) et du notebook avant cette réexécution.
 Status        : RUNS
 
 [ARTIFACT-005]
@@ -117,8 +163,10 @@ Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/na
                 (Eurostat LAST UPDATE : 07/12/26 11:00:00)
                 data/raw/gdp_pc_raw.csv (SHA256: a4c5e420b6b1bcff2bc7d86362d3a8d914db8fb4728ee88b2984b0a436d29ec8, non versionné)
 Outputs       : data/clean/gdp_pc_clean.csv (7377 octets, SHA256: eb662bf8a602fdeae1b59a739f87f53140fbafbb528764ab25821d4330ce5af9)
-                scripts/03_fetch_gdp_pc.py (SHA256: 6baf8726ca8e81a763876fd98ea3462a30cdad6b76c378348c5d3ece7332aecd)
-                notebooks/02_data_cleaning.ipynb (SHA256: a71b336f23998f7e1cfaf55888a4163552963ca0170037358c59df1b8cbdb873)
+                scripts/03_fetch_gdp_pc.py (SHA256: 1c58ca441bdd2ff0df7300171ba59f5eef294e6d1906b689979c84cb89f382c0)
+                (empreinte du 2026-12-07 17:55 : commentaires ajoutés, code inchangé, pas de relance ; DEV-022)
+                notebooks/02_data_cleaning.ipynb (SHA256: 80c38a2c7dbb5acc8a28acaad18520be470956d03ba6ed584af4b6accce1502f)
+                (empreinte du 2026-12-07 17:55 : code modifié puis notebook réexécuté le 2026-12-07 à 17:31 ; DEV-022)
 Run command   : .venv/Scripts/python scripts/03_fetch_gdp_pc.py && .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/02_data_cleaning.ipynb
 Expected      : 27 pays UE ; panel annuel complet ; période cohérente avec le dataset principal ; aucune valeur aberrante
 Actual        : brut (1044, 10) ; propre (459, 3) ; 27 pays x 17 années (2009-2025) ; 0 doublon ; 0 code inconnu ;
@@ -127,6 +175,7 @@ Random seed   : -
 Dependencies  : pandas==2.2.3, requests==2.31.0, jupyter==1.0.0
 Execution time : 4s (collecte), 12s (notebook)
 Executed at   : 2026-12-07 12:14 Europe/Paris
+Réexécution   : notebook réexécuté le 2026-12-07 à 17:31, après DEV-022 (contrôle des sorties : voir DEV-022) ; script non relancé : « Execution time » et « Executed at » ci-dessus restent ceux de la collecte (script) et du notebook avant cette réexécution.
 Status        : RUNS
 
 [ARTIFACT-006]
@@ -138,7 +187,8 @@ Inputs        : data/clean/youth_unemp_clean.csv (SHA256: 1a132e2ae461344d95604e
                 data/clean/social_spending_clean.csv (SHA256: 4b9e61b4462f44634c0b38bdc9cc88e2cd6cdd5bbe8f01d2225396c4218b3710)
                 data/clean/gdp_pc_clean.csv (SHA256: eb662bf8a602fdeae1b59a739f87f53140fbafbb528764ab25821d4330ce5af9)
 Outputs       : data/clean/merged_dataset.csv (11662 octets, SHA256: ee2e7c2960285eb13b852a736e92955c86cbc7cb5365bc409a7942d8b8dcdb48)
-                notebooks/02_data_cleaning.ipynb (SHA256: a71b336f23998f7e1cfaf55888a4163552963ca0170037358c59df1b8cbdb873)
+                notebooks/02_data_cleaning.ipynb (SHA256: 80c38a2c7dbb5acc8a28acaad18520be470956d03ba6ed584af4b6accce1502f)
+                (empreinte du 2026-12-07 17:55 : code modifié puis notebook réexécuté le 2026-12-07 à 17:31 ; DEV-022)
 Run command   : .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/02_data_cleaning.ipynb
 Expected      : 27 pays ; aucun doublon ; aucun NaN ; perte <= 30 % des observations de chômage
 Actual        : shape (432, 5) ; 27/27 pays ; 2009-2024 ; 0 doublon ; 0 NaN ; 27/459 perdues (5.9 %, année 2025) ;
@@ -147,6 +197,7 @@ Random seed   : -
 Dependencies  : pandas==2.2.3, jupyter==1.0.0
 Execution time : 11s (notebook complet)
 Executed at   : 2026-12-07 12:18 Europe/Paris
+Réexécution   : 2026-12-07 17:31 Europe/Paris, après DEV-022 (contrôle des sorties : voir DEV-022) ; « Execution time » et « Executed at » ci-dessus décrivent un run antérieur à cette réexécution.
 Status        : RUNS
 
 [ARTIFACT-007]
@@ -156,8 +207,9 @@ Purpose       : Analyse exploratoire et six figures à 150 dpi
 Depends on    : [ARTIFACT-003], [ARTIFACT-006]
 Inputs        : data/clean/youth_unemp_clean.csv (SHA256: 1a132e2ae461344d95604ead501154aa615bd252740fbba458028eb2b9a19ac0)
                 data/clean/merged_dataset.csv (SHA256: ee2e7c2960285eb13b852a736e92955c86cbc7cb5365bc409a7942d8b8dcdb48)
-Outputs       : notebooks/03_exploratory_analysis.ipynb (SHA256: aaf1f40cddbd0ff62929aa736cfb3f35dc1e90a7a5fbcdc4dcbdba16e89b82e1)
+Outputs       : notebooks/03_exploratory_analysis.ipynb (SHA256: 8383764db868ed93fae3cdad87ba1fb2ad1b4c5d6848de6d59363be456fd0792)
                 (empreinte du 2026-12-07 13:55 : texte d'une cellule markdown modifié, sans ré-exécution ; code et sorties inchangés)
+                (empreinte du 2026-12-07 17:55 : code modifié puis notebook réexécuté le 2026-12-07 à 17:31 ; DEV-022)
                 outputs/fig1_youth_unemp_trends.png (119721 octets, SHA256: bffc786e9cf05782469378b0491585cf2ced8d6e338752d69a3b0603679c899f)
                 outputs/fig2_heatmap.png (226704 octets, SHA256: b185c490a225a9c30aa24a0d5cea670d84cc0eb3375ead8aad01a980cef9088a)
                 outputs/fig3_bar_last_year.png (68226 octets, SHA256: b56a33a06e789019b38570190eade1bc488563eaee212bf35356f7eeb4ed8df6)
@@ -172,6 +224,7 @@ Random seed   : 42 (bootstrap de l'intervalle de la figure 4)
 Dependencies  : pandas==2.2.3, numpy==1.26.0, matplotlib==3.8.0, seaborn==0.13.2, jupyter==1.0.0
 Execution time : 20s
 Executed at   : 2026-12-07 13:11 Europe/Paris (légende de la figure 4, nuage de points : nama_10_pc retiré ; les autres figures sont identiques)
+Réexécution   : 2026-12-07 17:31 Europe/Paris, après DEV-022 (contrôle des sorties : voir DEV-022) ; « Execution time » et « Executed at » ci-dessus décrivent un run antérieur à cette réexécution.
 Status        : RUNS
 
 [ARTIFACT-008]
@@ -180,7 +233,8 @@ Path          : notebooks/04_regression.ipynb
 Purpose       : OLS youth_unemp_rate ~ social_spending + gdp_pc (modèle 1), puis avec indicatrices d'année (modèle 2)
 Depends on    : [ARTIFACT-006]
 Inputs        : data/clean/merged_dataset.csv (SHA256: ee2e7c2960285eb13b852a736e92955c86cbc7cb5365bc409a7942d8b8dcdb48)
-Outputs       : notebooks/04_regression.ipynb (SHA256: 7605057f95c4e6aa3d7d97f35deec64e1abb764eb5f78cdf2d97009a1ffaea09)
+Outputs       : notebooks/04_regression.ipynb (SHA256: 6bf17f2da8394a190cb2beaef83ca531abd3181f103e16cbc4ffee6b4b4f9904)
+                (empreinte du 2026-12-07 17:55 : code modifié puis notebook réexécuté le 2026-12-07 à 17:54 ; DEV-022)
                 outputs/regression_summary.txt (SHA256: efed39033631d067b5c5b4a9b99bd54edcee57ee463336f71b55b0cd54f6aee5 ; contient la date et l'heure du run)
                 outputs/fig4_residuals.png (SHA256: ef71d2eae1e6da68f7f1de09d583a44b2efa7d7c79c346049db26dd5226e46c2)
 Run command   : .venv/Scripts/jupyter nbconvert --to notebook --execute --inplace notebooks/04_regression.ipynb
@@ -195,6 +249,7 @@ Random seed   : 42
 Dependencies  : pandas==2.2.3, numpy==1.26.0, scipy==1.16.3, statsmodels==0.14.6, matplotlib==3.8.0, jupyter==1.0.0
 Execution time : 14s
 Executed at   : 2026-12-07 12:47 Europe/Paris (ré-exécuté après reformulation sur le test F du modèle 2 ; résultats inchangés)
+Réexécution   : 2026-12-07 17:54 Europe/Paris, après DEV-022 (contrôle des sorties : voir DEV-022) ; « Execution time » et « Executed at » ci-dessus décrivent un run antérieur à cette réexécution.
 Status        : RUNS
 
 [ARTIFACT-009]
@@ -202,9 +257,11 @@ Type          : config (documentation)
 Path          : README.md + docs/analytical_summary.md + LICENSE
 Purpose       : Documentation autoportante du repo pour un lecteur externe, licence MIT
 Depends on    : [ARTIFACT-006], [ARTIFACT-007], [ARTIFACT-008]
-Inputs        : notebooks/04_regression.ipynb (SHA256: 7605057f95c4e6aa3d7d97f35deec64e1abb764eb5f78cdf2d97009a1ffaea09)
+Inputs        : notebooks/04_regression.ipynb (SHA256: 6bf17f2da8394a190cb2beaef83ca531abd3181f103e16cbc4ffee6b4b4f9904)
+                (empreinte du 2026-12-07 17:55 : code modifié puis notebook réexécuté le 2026-12-07 à 17:54 ; DEV-022)
 Outputs       : 
-                README.md (SHA256: e56435c557d8b888ef729fa522b04e28bbd03259e614c50084ec0440cd8215b1)
+                README.md (SHA256: dd4714c7159b9008ed02b1bc600e0817fa4f6b0a83859ab5db3c57bdf1de2e55)
+                (empreinte du 2026-12-07 17:53 : phrase de la section Méthodologie complétée, DEV-022)
                 docs/analytical_summary.md (SHA256: 79faaff424a326b3fce4cc18c822f8b40e2de0df7158452066f1b1f81a9ad55c)
                 LICENSE (SHA256: fabe02619372bbbcef227f09c681133be7f5eacbeff627aa04a346376b46f640)
 Run command   : - (fichiers rédigés ; contrôles automatiques exécutés en G8)
@@ -218,6 +275,11 @@ Random seed   : -
 Dependencies  : -
 Execution time : -
 Executed at   : 2026-12-07 14:00 Europe/Paris (phrase ajoutée au README sous Méthodologie ; empreintes revérifiées)
+Mesure        : 2026-12-07 17:32 Europe/Paris : tailles citées dans le README :
+                cat data/raw/*.csv | wc -c    -> 203406 (3 fichiers bruts, non versionnés)
+                cat data/clean/*.csv | wc -c  -> 31043 (4 fichiers nettoyés)
+Revérification : 2026-12-08 01:27 Europe/Paris, après la modification du README : 0 crochet ; 0 chemin personnel ;
+                0 email ; décimaux des résultats : 28/28 (README) et 51/51 (synthèse) ; arborescence conforme.
 Status        : RUNS
 
 [ARTIFACT-010]
@@ -252,6 +314,11 @@ Executed at   : 2026-12-07 13:35 Europe/Paris
 Note          : modifications postérieures au commit testé (ce8f219) = documents et une cellule de texte
                 du notebook 03, aucun code. Commits : 86f6015, 40ce1cd, 4eb52ba, 7f5d6c7 et le commit
                 qui ajoute cette ligne.
+                Complément du 2026-12-07 : « aucun code » vaut jusqu'au commit ded5bb1 inclus (cellules de code,
+                scripts et requirements.txt identiques à ceux de ce8f219). Le commit de DEV-022 modifie ensuite
+                14 cellules de code des notebooks 02, 03 et 04 (arbre syntaxique, DEV-022 commande 3) et ajoute des
+                commentaires au notebook 01 et aux 3 scripts : la présente fiche ne couvre pas ces modifications. Test
+                prévu : sur clone neuf (ARTIFACT-013, fiche à créer à son exécution), pas encore exécuté.
 Status        : RUNS
 
 [ARTIFACT-011]
@@ -275,6 +342,15 @@ Execution time : 5s
 Executed at   : 2026-12-07 16:28 Europe/Paris
 Note          : le passage à la visibilité publique sera documenté par une fiche séparée s'il est autorisé
                 par le commanditaire.
+Complément    : 2026-12-07, relecture en ligne faite et constatée par le commanditaire (non vérifiée par l'agent),
+                dépôt privé, commit ded5bb1 : (1) les 3 scripts de scripts/ s'affichent avec coloration
+                syntaxique et numéros de ligne ; (2) la racine montre data, docs, notebooks, outputs, registry,
+                scripts et les fichiers de la racine (README.md, LICENSE, requirements.txt, .gitignore,
+                deviations.md) ; (3) ni .venv, ni audit, ni __pycache__ ne sont visibles ; (4)
+                aucun caractère déformé dans les scripts. Le 2026-12-09, le commanditaire constate en ligne la
+                présence de .gitattributes à la racine (non vérifié par l'agent) ; l'agent constate sa présence à la
+                racine du commit ded5bb1 avec git ls-tree --name-only ded5bb1. Les scripts seront revérifiés en ligne
+                après le push des modifications de R0.3.
 Status        : RUNS
 
 [ARTIFACT-012]

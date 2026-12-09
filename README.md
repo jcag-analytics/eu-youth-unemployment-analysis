@@ -155,7 +155,7 @@ Eurostat met ses séries à jour. Chaque script compare le fichier téléchargé
 
 Voir `docs/analytical_summary.md`.
 
-Les notebooks et le fichier `.gitignore` citent des règles « R0.x » ; les notebooks citent aussi « le document de commande ». Ces termes sont définis dans `deviations.md`.
+Les notebooks, les scripts et le fichier `.gitignore` citent des règles « R0.x » ; les notebooks et les scripts citent aussi le document de commande (« project order » dans les scripts). Ces termes sont définis dans `deviations.md`.
 
 ## Auteur
 
