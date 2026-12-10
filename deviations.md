@@ -41,6 +41,7 @@ normalisés en LF après chaque exécution, avant calcul du hash.
 
 ## DEV-003 — data/clean/*.csv versionné (G0) — exigé par R0.11 et le plan initial
 Condition : chaque fichier < 10 Mo (à vérifier avant chaque git add). data/raw/*.csv reste ignoré.
+(Mise à jour : ce point est remplacé par DEV-024 ; les trois bruts de data/raw/ sont versionnés, voir DEV-024.)
 
 ## DEV-004 — Quatre notebooks (le plan initial en annonce 3)
 Les gates G2, G3, G6, G7, G9 et la checklist finale en exigent 4 ; R0.7 interdit de réduire le périmètre.
@@ -402,3 +403,75 @@ du test sur clone neuf.
   reste applicable : une case non remplie à la fin de G10 entraîne la dépublication et la mention « incomplète ».
 - Impact : aucun sur le code, les données, les résultats ni les empreintes.
 - Autorisé par : le commanditaire, le 2026-12-07.
+
+## DEV-024 — Révision d'Eurostat du 09/12/26 : mesure, et remède par le versionnement des trois bruts de référence (G10, passe 10) — autorisé
+- Écart : le plan prévoyait des bruts non versionnés, régénérés par les scripts de collecte (DEV-003 : « data/raw/*.csv
+  reste ignoré »). Eurostat a révisé deux des trois jeux le 09/12/26. Un nouveau téléchargement, fait le 2026-12-10 dans un
+  clone neuf, ne redonne plus les bruts du 2026-12-07 : `spr_exp_type` (SHA256 b47727d5… au lieu de ceb6a0da…) et
+  `nama_10_pc` (963aa2f6… au lieu de a4c5e420…) ; `une_rt_a` est identique (876c87b4…).
+- Mesure : `spr_exp_type`, 907 clés (pays, année) communes, aucune clé dans un seul des deux fichiers, 6 valeurs
+  `OBS_VALUE` différentes (EA19 2024 : 29.33 -> 29.34 ; Malte 2020 à 2024 : 18.56 -> 18.62, 16.73 -> 16.91, 14.71 -> 14.85,
+  13.23 -> 13.36, 13.43 -> 13.46) ; `LAST UPDATE` 26/10/26 23:00:00 -> 09/12/26 23:00:00. `nama_10_pc`, 1044 clés communes,
+  3 valeurs différentes (Islande 2023 : 52145.5 -> 51968.8 ; 2024 : 52379.1 -> 52339.3 ; 2025 : 53013.7 -> 53275.8) ;
+  `LAST UPDATE` 07/12/26 11:00:00 -> 09/12/26 23:00:00. Après réexécution des quatre notebooks sur ces bruts, dans `data/clean/`
+  seules 5 valeurs de la colonne `social_spending_pct_gdp` changent (Malte 2020 à 2024), dans `merged_dataset.csv` et dans
+  `social_spending_clean.csv` ; deux figures changent (`fig4_scatter_social_unemp.png`, `fig4_residuals.png`) ; coefficient des
+  dépenses sociales 0.169626 -> 0.169406 (p 0.419432 -> 0.420130), PIB par habitant du modèle 1 -0.2630 -> -0.2630
+  (p 0.043034 -> 0.043045), du modèle 2 -0.1960 -> -0.1959 (p 0.082278 -> 0.082286), R² 0.1375 -> 0.1374 et 0.2381 -> 0.2380,
+  432 observations. Les valeurs de p restent du même côté de 0.05 que dans les données de référence.
+- Remède : les trois bruts de référence (44 700 + 67 381 + 91 325 = 203 406 octets, chacun bien en dessous de 10 Mo, R0.11)
+  sont versionnés tels que reçus, pour que tout tiers retrouve les chiffres à l'octet près en exécutant les notebooks. La ligne
+  `data/raw/*.csv` est retirée de `.gitignore`. Les scripts de collecte ne changent pas : ils comparent toujours le
+  téléchargement au SHA256 de référence et avertissent en cas de différence, ce qui est le moyen de repérer une
+  révision. Le README décrit la marche à suivre (ne pas exécuter les scripts 02 et 03 pour retrouver les chiffres publiés).
+- Remède, fins de ligne : les trois bruts reçus d'Eurostat ont des fins de ligne CRLF (619, 908 et 1045 retours chariot, mesurés en octets). Avec la règle
+  `* text=auto eol=lf` seule, Git les convertirait en LF à l'ajout : mesure de la passe 11, les fichiers stockés par Git feraient 44 081, 66 473 et 90 280 octets
+  au lieu de 44 700, 67 381 et 91 325, avec des SHA256 différents de ceux de référence. La règle `data/raw/*.csv -text` est donc ajoutée à `.gitattributes` :
+  aucune conversion, blobs de 44 700, 67 381 et 91 325 octets, SHA256 égaux à la référence (mesuré dans une copie hors dépôt).
+- Royaume-Uni : `social_spending_raw.csv` contient 19 lignes `UK` (années 2000 à 2018), pays tiers depuis 2020. Ces lignes sont
+  versionnées avec le brut, qui n'est pas modifié (sinon le SHA256 de référence ne permettrait plus de détecter une
+  révision). Aucune ne sert à un calcul : les quatre fichiers de `data/clean/` ne contiennent que les 27 codes de l'UE.
+  Le README le signale dans une section « Licence et réutilisation des données ».
+- Texte du notebook 04 : sa cellule Markdown cite les valeurs du 7 décembre ; elle n'est pas régénérée (les notebooks ne sont
+  pas modifiés).
+- Impact : fichiers suivis modifiés ou ajoutés : `.gitignore`, `.gitattributes`, `README.md`, `deviations.md`, `registry/artifacts.md`,
+  `requirements-freeze.txt` (nouveau), trois CSV dans `data/raw/` (nouveaux). Les empreintes citées dans les fiches du
+  registre pour `.gitignore` et `.gitattributes` (ARTIFACT-000) et `README.md` (ARTIFACT-009) doivent être mises à jour. Aucun changement du code
+  des scripts et des notebooks, des données propres et des résultats de référence.
+- Autorisé par : le commanditaire, le 2026-12-10 (passe 11, décision D1)
+
+## DEV-025 — Limite de la commande 5 : lignes « Date: » et « Time: » de statsmodels ; comparateur du clone neuf (G10, passe 10) — autorisé
+- Écart : la commande 5 de DEV-022 n'admet, comme différence de sortie avant toute réexécution, que la ligne « Time: » du
+  résumé de régression de statsmodels (cellules 3 et 5 du notebook 04). Une exécution faite un autre jour que le
+  2026-12-07 change aussi la ligne « Date: » de chacun de ces deux résumés : le fichier `outputs/regression_summary.txt` montre
+  alors 4 lignes différentes, 2 « Date: » et 2 « Time: ». D'après son code (condition `len(changed) == 1`), la commande 5, appliquée
+  telle quelle à des notebooks exécutés un autre jour, refuserait ces deux cellules (lecture du code, non exécutée dans ce cas).
+- Remède : un comparateur, `comparer_clone_neuf.py`, est le code de la commande 5 extrait par programme de ce fichier, avec un seul
+  changement : dans les cellules 3 et 5 du notebook 04, les seules différences admises sont exactement une ligne « Date: » et une
+  ligne « Time: », chacune identique à l'ancienne une fois la date (ou l'heure) masquée ; tout le reste est strictement
+  identique. Le commit de base est passé en argument. Sur le clone neuf du 2026-12-10, avec les bruts de référence : 40 cellules de
+  code examinées, 38 sorties identiques, 2 différences admises, aucune refusée, conforme True. Quatre témoins hors dépôt
+  doivent échouer et ont échoué (conforme False, code retour 1) : W1, un chiffre de la ligne R-squared de la cellule 3 du
+  notebook 04 changé ; W2, un chiffre d'un coefficient de la cellule 5 changé ; W3, un chiffre d'une sortie du notebook 02
+  changé ; W4, la ligne « Date: » de la cellule 3 changée sans la ligne « Time: », ce qui montre que les deux lignes sont exigées.
+- Disponibilité : le comparateur est versionné sous `tests/comparer_clone_neuf.py` ; les quatre témoins W1 à W4 sont décrits ci-dessus mais leur script n'est pas versionné.
+  Lancement, depuis la racine du dépôt, après exécution des notebooks, avec le commit de base en argument : `python tests/comparer_clone_neuf.py COMMIT_DE_BASE`
+  (par exemple `python tests/comparer_clone_neuf.py HEAD`) ; code retour 0 si conforme, 1 sinon.
+- Limite héritée de la commande 5 : elle compare les sorties des cellules de code, pas les cellules de texte, ni l'ordre des
+  sorties, ni les CSV et PNG.
+- Impact : aucun sur le code, les données, les résultats ni les empreintes.
+- Autorisé par : le commanditaire, le 2026-12-10 (passe 11, décision D1)
+
+## DEV-026 — Fins de ligne des notebooks exécutés sous Windows, et paquets non épinglés qui diffèrent d'une installation à l'autre (G10, passe 10) — constaté par l'agent
+- Fins de ligne : après exécution sous Windows, les quatre notebooks du clone neuf contiennent des retours chariot (CRLF), comptés en
+  octets : 608, 1580, 817 et 714 ; les quatre notebooks de HEAD n'en contiennent aucun, ni `outputs/regression_summary.txt`.
+  DEV-002 le prévoyait pour `nbconvert` (« normalisés en LF après chaque exécution ») ; `.gitattributes` fixe `text=auto eol=lf`.
+  Sans effet sur le contenu des cellules.
+- Paquets non épinglés : le clone neuf (installation de `requirements.txt` le 2026-12-10) et l'environnement de développement
+  ont tous deux 113 paquets ; huit diffèrent de version, tous des dépendances indirectes absentes de `requirements.txt` :
+  async-lru 2.5.0 contre 2.4.0, jedi 0.20.2 contre 0.20.1, jupyter_server 2.21.2 contre 2.21.1, jupyterlab_server 2.29.0 contre
+  2.28.1, parso 0.8.8 contre 0.8.7, pip 25.0.1 contre 26.3, platformdirs 4.14.10 contre 4.14.9, terminado 0.19.0 contre
+  0.18.1. Les sorties de référence (CSV et PNG) sont identiques malgré ces différences. `requirements-freeze.txt` consigne
+  l'environnement testé.
+- Impact : aucun sur le code, les données, les résultats ni les empreintes.
+- Constat de l'agent, aucune décision requise.

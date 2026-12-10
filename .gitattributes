@@ -1,3 +1,5 @@
 # LF partout : les SHA256 doivent être identiques entre la copie de travail et un clone.
 * text=auto eol=lf
+# Bruts Eurostat versionnés tels que reçus (fins de ligne CRLF) : aucune conversion, pour que leur SHA256 reste celui de référence.
+data/raw/*.csv -text
 *.png binary

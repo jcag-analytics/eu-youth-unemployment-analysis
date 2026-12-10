@@ -6,7 +6,7 @@
 ```bash
 # Revérification des empreintes. Depuis la racine d'un clone, avant toute réexécution (les notebooks et le résumé
 # de régression contiennent des horodatages). Attendu : « 0 périmée(s) », code retour 0. Sur un clone neuf,
-# 5 mentions de fichiers bruts, non versionnés, sont « absentes » jusqu'au lancement des scripts de collecte.
+# les trois bruts de data/raw/ sont versionnés : aucune mention n'est « absente ».
 # Une fois les scripts de collecte relancés, une empreinte brute périmée peut venir d'une révision des données par Eurostat
 # (voir README), et non d'une erreur du dépôt.
 # Limite : contrôle les mentions « SHA256: » des fiches et les tailles en octets qui les accompagnent ; ne dit
@@ -48,9 +48,9 @@ Purpose       : Environnement Python et règles de versionnement du projet (G0)
 Depends on    : -
 Inputs        : -
 Outputs       : requirements.txt (SHA256: 17422bd98a21b4d6c00b529c9c6efdb4e3f9fbefe3473851adb7da7d60f81dee)
-                .gitignore (SHA256: 916a189558ac8439365d5c32ff554c1c47fe47a7cf4fa6dbb0d771fa8b04d1c7)
+                .gitignore (SHA256: 2c98de7e58cf9aa5afeecc2398f0c4ff1e6056dde85908e6e3d3851e3af2ca07)
                 (empreinte mise à jour en G9 : ligne audit/ ajoutée, DEV-017)
-                .gitattributes (SHA256: f7a7934fede87b3016fd7110752460341a3411741342d5ad381bd8640df9d02d)
+                .gitattributes (SHA256: 3d73f57397ecac6f81cf7338c74ee5120bee6045ebcb5d496cf7b07de9576cf9)
 Run command   : py -3.12 -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt
 Expected      : installation sans erreur ; imports utilisés par les gates OK ; notebook jetable exécutable
 Actual        : .venv reconstruit ; pip exit 0 ; pip check OK ; Python 3.12.10 ; notebook 7.6.6 ;
@@ -69,7 +69,7 @@ Purpose       : Récupération API Eurostat une_rt_a (youth unemployment 15-24, 
 Depends on    : [ARTIFACT-000]
 Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_a/A.Y15-24.PC_ACT.T.?format=SDMX-CSV&startPeriod=2000&endPeriod=2025
                 (Eurostat LAST UPDATE : 06/11/26 23:00:00)
-Outputs       : data/raw/eurostat_youth_unemp.csv (44700 octets, non versionné)
+Outputs       : data/raw/eurostat_youth_unemp.csv (44700 octets, versionné)
                 (SHA256: 876c87b498d2a37008abd32c62d70df8293170617822920f5166ae7c18098643)
                 script (SHA256: b9bed6c3cbc71b95e3daea9433d64437f01dddc8e61c1f520aa396b2d9d0727f)
                 (empreinte du 2026-12-07 17:55 : commentaires ajoutés, code inchangé, pas de relance ; DEV-022)
@@ -136,7 +136,7 @@ Purpose       : Dépenses totales de protection sociale, % du PIB (spr_exp_type,
 Depends on    : [ARTIFACT-000]
 Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/spr_exp_type/A.TOTAL.PC_GDP.?format=SDMX-CSV&startPeriod=2000&endPeriod=2025
                 (Eurostat LAST UPDATE : 26/10/26 23:00:00)
-                data/raw/social_spending_raw.csv (SHA256: ceb6a0da3e1aed5a46d970720223a91bfd7a533f437361d32d4aea7eac46123d, non versionné)
+                data/raw/social_spending_raw.csv (SHA256: ceb6a0da3e1aed5a46d970720223a91bfd7a533f437361d32d4aea7eac46123d, versionné)
 Outputs       : data/clean/social_spending_clean.csv (6051 octets, SHA256: 4b9e61b4462f44634c0b38bdc9cc88e2cd6cdd5bbe8f01d2225396c4218b3710)
                 scripts/02_fetch_social_spending.py (SHA256: 2112e5b5213a56256aecd88dfc725d00212111a2bb04b31067657f10254aaa9d)
                 (empreinte du 2026-12-07 17:55 : commentaires ajoutés, code inchangé, pas de relance ; DEV-022)
@@ -161,7 +161,7 @@ Purpose       : PIB par habitant en SPA, prix courants (nama_10_pc)
 Depends on    : [ARTIFACT-000]
 Inputs        : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_pc/A.CP_PPS_EU27_2020_HAB.B1GQ.?format=SDMX-CSV&startPeriod=2000&endPeriod=2025
                 (Eurostat LAST UPDATE : 07/12/26 11:00:00)
-                data/raw/gdp_pc_raw.csv (SHA256: a4c5e420b6b1bcff2bc7d86362d3a8d914db8fb4728ee88b2984b0a436d29ec8, non versionné)
+                data/raw/gdp_pc_raw.csv (SHA256: a4c5e420b6b1bcff2bc7d86362d3a8d914db8fb4728ee88b2984b0a436d29ec8, versionné)
 Outputs       : data/clean/gdp_pc_clean.csv (7377 octets, SHA256: eb662bf8a602fdeae1b59a739f87f53140fbafbb528764ab25821d4330ce5af9)
                 scripts/03_fetch_gdp_pc.py (SHA256: 1c58ca441bdd2ff0df7300171ba59f5eef294e6d1906b689979c84cb89f382c0)
                 (empreinte du 2026-12-07 17:55 : commentaires ajoutés, code inchangé, pas de relance ; DEV-022)
@@ -260,7 +260,7 @@ Depends on    : [ARTIFACT-006], [ARTIFACT-007], [ARTIFACT-008]
 Inputs        : notebooks/04_regression.ipynb (SHA256: 6bf17f2da8394a190cb2beaef83ca531abd3181f103e16cbc4ffee6b4b4f9904)
                 (empreinte du 2026-12-07 17:55 : code modifié puis notebook réexécuté le 2026-12-07 à 17:54 ; DEV-022)
 Outputs       : 
-                README.md (SHA256: dd4714c7159b9008ed02b1bc600e0817fa4f6b0a83859ab5db3c57bdf1de2e55)
+                README.md (SHA256: 6431087d15701aada11423b7d3637075737a8ed89e5115404164a258bc2fb137)
                 (empreinte du 2026-12-07 17:53 : phrase de la section Méthodologie complétée, DEV-022)
                 docs/analytical_summary.md (SHA256: 79faaff424a326b3fce4cc18c822f8b40e2de0df7158452066f1b1f81a9ad55c)
                 LICENSE (SHA256: fabe02619372bbbcef227f09c681133be7f5eacbeff627aa04a346376b46f640)
@@ -276,7 +276,7 @@ Dependencies  : -
 Execution time : -
 Executed at   : 2026-12-07 14:00 Europe/Paris (phrase ajoutée au README sous Méthodologie ; empreintes revérifiées)
 Mesure        : 2026-12-07 17:32 Europe/Paris : tailles citées dans le README :
-                cat data/raw/*.csv | wc -c    -> 203406 (3 fichiers bruts, non versionnés)
+                cat data/raw/*.csv | wc -c    -> 203406 (3 fichiers bruts, versionnés)
                 cat data/clean/*.csv | wc -c  -> 31043 (4 fichiers nettoyés)
 Revérification : 2026-12-08 01:27 Europe/Paris, après la modification du README : 0 crochet ; 0 chemin personnel ;
                 0 email ; décimaux des résultats : 28/28 (README) et 51/51 (synthèse) ; arborescence conforme.
@@ -375,3 +375,56 @@ Note          : l'exécution n'a pas été refaite depuis le clone en ligne ; la
                 attestée par ARTIFACT-010 (salle blanche à partir de la source).
 Status        : RUNS
 
+
+[ARTIFACT-013]
+Type          : test (clone neuf : installation, collecte, exécution des quatre notebooks)
+Path          : hors dépôt, dossier temporaire p2cr_20261210_1020 dans le dossier Temp de Windows, conservé (non supprimé)
+Purpose       : Test du dépôt publié depuis un clone neuf, avec un environnement neuf, puis avec les données telles que
+                les renvoie Eurostat le jour du test
+Depends on    : [ARTIFACT-010], [ARTIFACT-012]
+Inputs        : https://github.com/jcag-analytics/eu-youth-unemployment-analysis.git (historique complet)
+                commit testé 88261e5 (88261e5c90257fc6fe753cceda025b23b88d63b9), 25 commits
+                bruts de référence du 2026-12-07 :
+                data/raw/eurostat_youth_unemp.csv (44700 octets, SHA256: 876c87b498d2a37008abd32c62d70df8293170617822920f5166ae7c18098643)
+                data/raw/social_spending_raw.csv (67381 octets, SHA256: ceb6a0da3e1aed5a46d970720223a91bfd7a533f437361d32d4aea7eac46123d)
+                data/raw/gdp_pc_raw.csv (91325 octets, SHA256: a4c5e420b6b1bcff2bc7d86362d3a8d914db8fb4728ee88b2984b0a436d29ec8)
+Outputs       : aucun fichier versionné ; rapport local, non versionné (le dossier audit/ est ignoré par Git) :
+                audit/rapport_passe10.md, empreinte SHA-256 du rapport (lignes précédant la dernière ligne) :
+                b7b9f9a72d0c085ef3fe0ffc7175825d09ac18d3819b1d0ce79c3234d1cee936
+Run command   : git clone https://github.com/jcag-analytics/eu-youth-unemployment-analysis.git
+                py -3.12 -m venv .venv && .venv/Scripts/python -m pip install --no-cache-dir -r requirements.txt
+                .venv/Scripts/python -m pip check ; trois scripts de collecte ; quatre jupyter nbconvert --to notebook
+                --execute --inplace ; commandes de vérification de deviations.md et de registry/artifacts.md
+Expected      : 25 commits ; HEAD au commit testé ; mêmes fichiers suivis que le dépôt local ; installation sans erreur
+                et pip check sans erreur ; quatre notebooks exécutés sans erreur ; CSV et PNG identiques à ceux du commit
+                testé ; sorties des cellules identiques à celles du commit, hors lignes « Date: » et « Time: » de
+                statsmodels
+Actual        : clone réussi, 25 commits, HEAD identique, liste des fichiers suivis identique à celle du dépôt local
+                (29 fichiers). Installation : code 0, aucune ligne ERROR, pip check « No broken requirements found. »,
+                113 paquets (requirements-freeze.txt) dont huit de version différente de l'environnement de développement,
+                tous indirects.
+                Phase A, bruts de référence (les deux bruts révisés remplacés par ceux du dépôt local) : commande 4 « 41
+                mention(s) vérifiée(s), 0 périmée(s), 0 absente(s) » ; commandes 1, 2, 3 et 5 de DEV-022 : sortie identique
+                à la sortie de référence de la passe 9 ; quatre notebooks exécutés sans erreur ; quatre CSV de data/clean/ et sept PNG
+                identiques à l'octet ; outputs/regression_summary.txt : seules changent deux lignes « Date: » et deux lignes
+                « Time: » ; comparateur (DEV-025) : 40 cellules de code examinées, 38 sorties identiques, 2 différences
+                admises, aucune refusée ; quatre témoins hors dépôt en échec comme attendu.
+                Phase B, bruts téléchargés le 2026-12-10 (le jeu une_rt_a identique à la référence ; les jeux spr_exp_type
+                et nama_10_pc révisés par Eurostat le 09/12/26, DEV-024) : commande 4 « 2 périmée(s) » (les empreintes des
+                bruts spr_exp_type et nama_10_pc) ; quatre notebooks exécutés sans erreur ; neuf fichiers suivis changent :
+                data/clean/merged_dataset.csv, data/clean/social_spending_clean.csv (5 valeurs de Malte, 2020 à 2024),
+                outputs/fig4_scatter_social_unemp.png, outputs/fig4_residuals.png, outputs/regression_summary.txt et les
+                quatre notebooks.
+                Chiffres de 04_regression.ipynb, référence -> révisé : coefficient des dépenses sociales 0.169626 ->
+                0.169406 (p 0.419432 -> 0.420130) ; PIB par habitant, modèle 1, -0.2630 -> -0.2630 (p 0.043034 -> 0.043045) ;
+                modèle 2, -0.1960 -> -0.1959 (p 0.082278 -> 0.082286) ; R² 0.1375 -> 0.1374 et 0.2381 -> 0.2380 ;
+                432 observations, inchangé. Le texte Markdown du notebook 04 cite toujours les valeurs de référence.
+Random seed   : -
+Dependencies  : git 2.55.0.windows.3, Python 3.12.10, pip 25.0.1 (environnement du clone), pandas==2.2.3, numpy==1.26.0, scipy==1.16.3, statsmodels==0.14.6, matplotlib==3.8.0, seaborn==0.13.2, jupyter==1.0.0, requests==2.31.0
+Execution time : 319s (pip install) ; 61s (quatre notebooks, phase A) ; 97s (quatre notebooks, phase B)
+Executed at   : 2026-12-10 10:20 Europe/Paris
+Note          : le rapport de ce test est local et n'est pas versionné ; il n'est pas reproductible par un tiers à partir du
+                dépôt. Le test de la phase B montre que les sorties de référence dépendent des données du 2026-12-07, que le
+                dépôt versionne désormais (DEV-024).
+Note          : Le comparateur du test est versionné sous tests/comparer_clone_neuf.py (DEV-025) ; les mentions de bruts « non versionnés » des fiches ARTIFACT-001, 004, 005 et 009 sont corrigées par le même commit que DEV-024.
+Status        : RUNS

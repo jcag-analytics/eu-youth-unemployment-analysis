@@ -2,8 +2,7 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-# R0.11 : les bruts restent ignorés (les scripts de collecte les régénèrent).
-data/raw/*.csv
+# R0.11 : les 3 bruts de référence data/raw/*.csv (téléchargements Eurostat non modifiés, 203 406 octets) sont versionnés ; voir README et deviations.md (DEV-024).
 !data/raw/.gitkeep
 !data/clean/.gitkeep
 # R0.11 : data/clean/*.csv est versionné, à condition que chaque fichier fasse < 10 Mo
