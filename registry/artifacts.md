@@ -428,3 +428,77 @@ Note          : le rapport de ce test est local et n'est pas versionné ; il n'e
                 dépôt versionne désormais (DEV-024).
 Note          : Le comparateur du test est versionné sous tests/comparer_clone_neuf.py (DEV-025) ; les mentions de bruts « non versionnés » des fiches ARTIFACT-001, 004, 005 et 009 sont corrigées par le même commit que DEV-024.
 Status        : RUNS
+
+[ARTIFACT-014]
+Type          : publication (passage du dépôt en public)
+Path          : https://github.com/jcag-analytics/eu-youth-unemployment-analysis (réglages du dépôt sur github.com)
+Purpose       : Consigner le passage du dépôt de privé à public, fait par le commanditaire, et les audits qui l'ont précédé
+Depends on    : [ARTIFACT-012], [ARTIFACT-013]
+Inputs        : commit publié 601050a9a03655e7bc4c5eb75a36cf3a621f4b4b
+                audit de l'historique avant publication, rapports locaux non versionnés (le dossier audit/ est ignoré par Git) :
+                passes 14 et 14b
+Outputs       : aucun fichier versionné
+Run command   : action du commanditaire sur github.com : Settings, Danger Zone, Change repository visibility
+Expected      : dépôt public, clonable sans compte ni identifiants ; historique sans donnée sensible
+Actual        : action réalisée par le commanditaire le 2026-12-10 ; l'heure exacte n'est pas relevée ; l'état public est
+                constaté par le clonage anonyme de la passe 16 (ARTIFACT-015), réalisé à 13 h 34 (heure de Paris).
+                Audit de l'historique avant publication (passes 14 et 14b) : 26 commits ; une seule identité (adresse
+                noreply), comme auteur et comme committer ; 34 chemins distincts dans l'historique ; aucun jeton, mot de
+                passe ni clé d'accès trouvé ; aucun chemin personnel ; 34 correspondances de motifs examinées une à
+                une lors de l'audit et classées sans danger (documentation de la règle R0.12, code, variable
+                d'environnement, nom et adresse LinkedIn du commanditaire, volontairement publics), avant la décision
+                de publier prise par le commanditaire.
+                Aucun réglage ni aucune action en ligne n'a été fait par l'agent.
+Random seed   : -
+Dependencies  : -
+Execution time : non mesuré
+Executed at   : 2026-12-10 (heure exacte non relevée)
+Note          : l'action elle-même (changement de visibilité) n'a pas été observée par l'agent : seul son effet l'a été, par le
+                clonage anonyme d'ARTIFACT-015. Statut RUNS parce que cet effet attendu (accès anonyme au dépôt) est constaté ;
+                UNVERIFIED aurait convenu pour l'action elle-même, non observée. L'effet a aussi été constaté par le
+                commanditaire en fenêtre de navigation privée le 2026-12-10 (dépôt visible sans compte).
+Status        : RUNS
+
+[ARTIFACT-015]
+Type          : test (clonage anonyme du dépôt public)
+Path          : hors dépôt, deux dossiers neufs dans un dossier temporaire hors dépôt, supprimés après le test
+Purpose       : Vérifier qu'une personne sans compte ni identifiants peut cloner le dépôt public et retrouver exactement les
+                données de référence
+Depends on    : [ARTIFACT-014], [ARTIFACT-013]
+Inputs        : https://github.com/jcag-analytics/eu-youth-unemployment-analysis.git (URL sans compte)
+                commit testé 601050a9a03655e7bc4c5eb75a36cf3a621f4b4b
+                bruts de référence du 2026-12-07 :
+                data/raw/eurostat_youth_unemp.csv (44700 octets, SHA256: 876c87b498d2a37008abd32c62d70df8293170617822920f5166ae7c18098643)
+                data/raw/social_spending_raw.csv (67381 octets, SHA256: ceb6a0da3e1aed5a46d970720223a91bfd7a533f437361d32d4aea7eac46123d)
+                data/raw/gdp_pc_raw.csv (91325 octets, SHA256: a4c5e420b6b1bcff2bc7d86362d3a8d914db8fb4728ee88b2984b0a436d29ec8)
+Outputs       : aucun fichier versionné ; rapport local, non versionné (le dossier audit/ est ignoré par Git) :
+                audit/rapport_passe16.md, empreinte SHA-256 du rapport (lignes précédant la dernière ligne) :
+                dac0cbab82cd83ef317f1e3118d5ba5b2d6ff163d995011ab5e87000a9afd013
+Run command   : git -c credential.helper= clone https://github.com/jcag-analytics/eu-youth-unemployment-analysis.git
+                (avec GIT_TERMINAL_PROMPT=0 et GCM_INTERACTIVE=never ; clone B avec en plus -c core.autocrlf=false)
+                git -c credential.helper= ls-remote https://github.com/jcag-analytics/eu-youth-unemployment-analysis.git
+                commandes de vérification 1 à 4 de DEV-022 dans chaque clone
+Expected      : clone sans demande d'identifiants ; HEAD au commit testé ; trois bruts identiques à la référence quelle que
+                soit la configuration des fins de ligne ; commandes 1 à 4 conformes ; seules références distantes : HEAD et
+                refs/heads/main
+Actual        : deux clones anonymes, A (configuration par défaut de la machine) et B (core.autocrlf=false pendant le
+                clonage), avec credential.helper vide, invites désactivées et URL sans compte : code retour 0 dans les deux cas.
+                HEAD = 601050a9a03655e7bc4c5eb75a36cf3a621f4b4b, état propre. Les trois bruts sur disque ont les tailles et
+                les empreintes ci-dessus dans A et dans B. Commandes 1 à 4 de DEV-022 conformes dans A et dans B (commande 1 :
+                code 1 et aucune ligne ; commande 4 : 44 mention(s) vérifiée(s), 0 périmée(s), 0 absente(s), code 0,
+                sur le commit testé 601050a9 ; ce nombre augmente quand le registre cite de nouvelles empreintes :
+                après l'ajout de ces deux fiches, la commande 4 donne 47 mention(s) vérifiée(s), 0 périmée(s),
+                0 absente(s)).
+                ls-remote anonyme : seulement HEAD et refs/heads/main, tous deux à 601050a9a03655e7bc4c5eb75a36cf3a621f4b4b.
+                Clones et dossier parent supprimés.
+                Contrôle complémentaire par le commanditaire, en fenêtre de navigation privée, sans compte GitHub
+                connecté, le 2026-12-10 (heure non relevée) : le dépôt est visible ; confirmé par le commanditaire.
+Random seed   : -
+Dependencies  : git 2.55.0.windows.3, Python 3.12.10 (environnement du dépôt de travail, pour les commandes de vérification)
+Execution time : non mesuré
+Executed at   : 2026-12-10 13:34 Europe/Paris
+Note          : limite connue : le trafic réseau n'a pas été inspecté et la configuration Git de la machine n'a pas été
+                fouillée pour y chercher des règles insteadOf ou http.extraheader ; la preuve d'anonymat repose sur
+                credential.helper vide, invites désactivées, URL sans compte et succès du clonage. Le rapport de ce test est
+                local et n'est pas versionné.
+Status        : RUNS
