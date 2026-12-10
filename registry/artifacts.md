@@ -351,6 +351,12 @@ Complément    : 2026-12-07, relecture en ligne faite et constatée par le comma
                 présence de .gitattributes à la racine (non vérifié par l'agent) ; l'agent constate sa présence à la
                 racine du commit ded5bb1 avec git ls-tree --name-only ded5bb1. Les scripts seront revérifiés en ligne
                 après le push des modifications de R0.3.
+                Le 2026-12-10 (dépôt public, commit 3761e73), le commanditaire relit en ligne les 3 scripts de
+                scripts/ et ne constate aucune anomalie (constat du commanditaire, non vérifié par l'agent). Les
+                trois fichiers fournis par le commanditaire sont identiques octet pour octet à ceux du commit
+                3761e73 (comparaison faite hors de l'agent par Claude, assistant de relecture du commanditaire, sur
+                un clone anonyme du dépôt public ; non vérifiée par l'agent). La relecture en ligne annoncée dans
+                ce complément est ainsi faite.
 Status        : RUNS
 
 [ARTIFACT-012]
